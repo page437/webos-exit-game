@@ -1,6 +1,6 @@
 'use strict';
 (function () {
-  var VERSION = '0.1.0', PORT = 8437;
+  var VERSION = '0.4.5', PORT = 8437;
   var $ = function (id) { return document.getElementById(id); };
   // Installed app: file://. During development the service serves this page itself.
   var base = location.protocol === 'file:' ? 'http://127.0.0.1:' + PORT : '';
@@ -29,15 +29,16 @@
   // ---- Service and connection ---------------------------------------------
   // The service lives only as long as this subscription, that is, this app.
   function startService() {
-    if (!window.PalmServiceBridge) { connect(); return; }
+    if (!window.PalmServiceBridge) { connect(); radio(); return; }
     bridge = new window.PalmServiceBridge();
     bridge.onservicecallback = function (text) {
       var r = {}; try { r = JSON.parse(text); } catch (e) { /* handled below */ }
-      if (r.port) { PORT = r.port; base = 'http://127.0.0.1:' + PORT; connect(); }
+      if (r.port) { PORT = r.port; base = 'http://127.0.0.1:' + PORT; connect(); radio(); }
       else message('Der Spieldienst startet nicht.', r.errorText || text);
     };
     bridge.call('luna://de.drs.exitgame.service/start', JSON.stringify({ subscribe: true }));
   }
+  function radio() { Radio.start(base, function (text) { if (text) banner(text); if (view) update(); }); }
   function connect() {
     if (source) source.close();
     lastSign = Date.now();
@@ -55,9 +56,15 @@
     if (drawn[id] === text) return;
     drawn[id] = text; box.innerHTML = ''; draw(box);
   }
+  var STUCK = 'Hier klemmt etwas. Pause-Taste, dann „Notfall: Rätsel überspringen“.';
+  function qrCode() {
+    var qr = el('div', 'qr'), code = window.qrcode(0, 'M'); code.addData(view.url); code.make();
+    qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); return qr;
+  }
   function people() {
     var p = el('div', 'people');
-    view.players.forEach(function (x) { var s = el('span', x.here ? '' : 'away', x.name + (x.here ? '' : ' (Handy schläft)')); s.style.background = x.color; p.appendChild(s); });
+    view.players.forEach(function (x) { var s = el('span', x.here ? '' : 'away', x.name + (x.here ? '' : ' (Handy weg)')); s.style.background = x.color; p.appendChild(s); });
+    if (view.phase === 'play' && view.players.some(function (x) { return !x.here; })) p.appendChild(el('em', 'dim', 'Wieder rein: Pause-Taste oder Rot zeigt den QR-Code'));
     return p;
   }
   function foot(text) { part2('foot', [text, view.phase === 'play' && view.players], function (b) { if (view.phase === 'play' && !text) b.appendChild(people()); else b.appendChild(el('span', 'dim', text)); }); }
@@ -68,25 +75,26 @@
     ['accent', 'bg1', 'bg2'].forEach(function (k) { if (theme[k]) document.documentElement.style.setProperty('--' + k, theme[k]); else document.documentElement.style.removeProperty('--' + k); });
     leftAt = Date.now() + (view.leftMs || 0);
     var step = view.step;
-    var now = view.phase + (step ? step.key + '-' + (step.page || 0) + (step.solved ? 'x' : '') : '');
+    var now = view.phase + (step ? step.key + '-' + (step.page || 0) + (step.solved ? 'x' : '') + (step.stage || '') : '');
     if (now !== page) {
-      page = now; drawn = {}; clearTimeout(beatTimer);
+      page = now; drawn = {}; $('banner').className = 'off'; if (running && running.stop) running.stop(); running = null; clearTimeout(beatTimer); panels.forEach(function (x) { if (x.run && x.run.stop) x.run.stop(); }); panels = [];
       var fresh = $('main').cloneNode(false); fresh.className = ''; $('main').parentNode.replaceChild(fresh, $('main'));   // Restarts the fade-in.
     }
     $('head').className = view.phase === 'play' ? '' : 'off';
-    if (view.phase === 'play') { $('left').textContent = (step.chapter || view.game.title) + '  ·  ' + view.progress.done + '/' + view.progress.of; $('points').textContent = view.score + ' Punkte'; }
+    if (view.phase === 'play') { $('left').textContent = (step.chapter || view.game.title) + '  ·  ' + view.progress.done + '/' + view.progress.of; $('points').textContent = view.noScore ? '' : view.score + ' Punkte'; }
     Sky.fireworks(view.phase === 'end' && view.end.effect === 'fireworks');
-    Sound.atmosphere(view.phase === 'menu' ? null : theme.music ? base + '/games/' + view.game.id + '/' + theme.music : '');
+    Radio.quiet(!!(step && step.quiet));
+    Sound.atmosphere(view.phase === 'menu' || Radio.heard() ? null : theme.music ? base + '/games/' + view.game.id + '/' + theme.music : '');
     effects(); clock();
     screens[view.phase](step);
-    if (view.phase !== 'play') { menu = view.phase === 'menu' ? null : menu; }
+    if (view.phase === 'menu' && menu && !menu.field) closeMenu();
     if (view.paused && !menu) pauseMenu();
     if (!view.paused && menu && menu.pause) closeMenu();
   }
 
   function clock() {
     if (!view || view.phase !== 'play') return;
-    var ms = view.running ? leftAt - Date.now() : view.leftMs, s = Math.floor(Math.abs(ms) / 1000);
+    var ms = view.leftMs === undefined ? view.playedMs + (view.running ? Date.now() - leftAt : 0) : view.running ? leftAt - Date.now() : view.leftMs, s = Math.floor(Math.abs(ms) / 1000);
     $('clock').textContent = (ms < 0 ? '+' : '') + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
     $('clock').className = ms < 0 ? 'late' : '';
     if (view.running && ms < 0 && !warned) { warned = true; Sound.play('alarm'); banner('Die Zeit ist um! Ihr könnt weiterspielen, nur der Zeitbonus ist weg.'); }
@@ -102,7 +110,7 @@
       else if (f.text && f.type !== 'hint') banner(f.text);
       if (f.type === 'hint') banner('Neuer Tipp!');
     });
-    lastFx = view.fx.length ? view.fx[view.fx.length - 1].n : Math.max(0, lastFx);
+    lastFx = view.fxn;
   }
 
   var screens = {
@@ -115,19 +123,17 @@
         var row = el('div', 'row'); row.style.marginTop = '50px';
         items.forEach(function (g, i) {
           var t = el('div', 'tile' + (i === sel ? ' sel' : '')); t.appendChild(el('h2', '', g.title)); t.appendChild(el('p', '', g.subtitle || ''));
-          if (g.minutes) t.appendChild(el('p', 'dim', g.players + ' Personen · ' + g.minutes + ' Minuten'));
+          if (g.minutes) t.appendChild(el('p', 'dim', g.players + ' Personen' + (g.minutes ? ' · ' + g.minutes + ' Minuten' : '')));
           row.appendChild(t);
         });
         b.appendChild(row);
       });
-      foot('Pfeiltasten: auswählen   ·   OK: starten   ·   Zurück: beenden');
+      foot('Pfeiltasten: auswählen   ·   OK: starten   ·   Gelb: Radio einstellen   ·   Zurück: beenden');
     },
     lobby: function () {
       part('a', [view.url, view.players], function (b) {
         b.appendChild(el('h1', '', view.game.title));
-        var row = el('div', 'row'), qr = el('div'); qr.id = 'qr';
-        var code = window.qrcode(0, 'M'); code.addData(view.url); code.make(); qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-        row.appendChild(qr);
+        var row = el('div', 'row'); row.appendChild(qrCode());
         var side = el('div'); side.style.width = '860px';
         side.appendChild(el('h2', '', 'Scannt den Code mit euren Handys'));
         side.appendChild(el('p', 'dim', 'Alle Handys müssen im selben WLAN sein wie der Fernseher. Oder im Browser eintippen:'));
@@ -136,9 +142,10 @@
         row.appendChild(side); b.appendChild(row);
       });
       var here = view.players.filter(function (p) { return p.here; }).length;
-      foot(here < view.game.minPlayers ? 'Mindestens ' + view.game.minPlayers + ' Personen, ' + here + ' sind da' : 'OK: Spiel starten   ·   Zurück: anderes Spiel');
+      foot(here < view.game.minPlayers ? 'Mindestens ' + view.game.minPlayers + ' Personen, ' + here + ' sind da' : 'OK: Spiel starten   ·   Gelb: Radio einstellen   ·   Zurück: anderes Spiel');
     },
     play: function (step) {
+      if (step.type === 'split') { split(step); return; }
       if (step.type !== 'puzzle') {
         part('a', [step.key, step.page], function (b) {
           b.className = 'story row'; b.style.flexDirection = 'column';
@@ -151,9 +158,11 @@
       if (step.solved) {
         part('a', step.key, function (b) {
           b.appendChild(el('h1', '', step.resolved ? 'Aufgelöst' : 'Geschafft!'));
-          if (!step.resolved) b.appendChild(el('h2', '', '+' + step.points + ' Punkte'));
+          if (!step.resolved && !view.noScore) b.appendChild(el('h2', '', '+' + step.points + ' Punkte'));
           b.appendChild(el('p', 'text', step.resolved ? step.solution : step.success));
           if (step.resolved && step.success) b.appendChild(el('p', 'text dim', step.success));
+          if (view.photo && step.photo) photo(b);
+          var n = view.notes || []; if (n.length && step.note) { var c = el('div', 'note'); c.innerHTML = step.note; b.appendChild(c); }
         });
         foot('OK oder „Weiter“ am Handy');
         return;
@@ -161,22 +170,90 @@
       part('a', [step.key, step.text, step.art], function (b) {
         b.appendChild(el('h2', '', step.title)); art(b, step.art, step.wide); if (step.text) b.appendChild(el('p', '', step.text));
       });
-      locks[step.lock.type] && locks[step.lock.type](step);
+      if (step.lock.type === 'custom') { custom(step); }
+      else locks[step.lock.type] && locks[step.lock.type](step);
       part('hints', step.hints, function (b) { b.className = 'hints'; step.hints.forEach(function (h) { b.appendChild(el('div', '', h)); }); });
       foot(step.vote ? 'Abstimmung über einen Tipp: ' + step.vote.yes.length + ' von ' + step.vote.needed + ' Ja-Stimmen' : step.offer ? 'Kommt ihr nicht weiter? Am Handy könnt ihr einen Tipp holen.' : '');
     },
     end: function () {
       part('a', view.end, function (b) {
         var e = view.end;
+        b.className = 'end' + (view.photo ? ' pic' : '');
         b.appendChild(el('h1', '', e.title)); b.appendChild(el('p', 'text', e.text));
         var row = el('div', 'row'), side = el('div'), table = el('table');
-        side.appendChild(el('p', 'sub', 'Euer Rang')); side.appendChild(el('h2', '', e.rank)); side.appendChild(el('h1', '', e.total)); side.appendChild(el('p', 'dim', 'Punkte, davon ' + e.bonus + ' Zeitbonus')); side.appendChild(people());
-        e.results.slice(0, 14).forEach(function (r) { var tr = el('tr'); tr.appendChild(el('td', '', r.title)); tr.appendChild(el('td', 'dim', r.resolved ? 'aufgelöst' : r.hints ? r.hints + (r.hints > 1 ? ' Tipps' : ' Tipp') : 'ohne Tipp')); tr.appendChild(el('td', '', r.points)); table.appendChild(tr); });
+        if (view.photo) photo(side); if (!view.noScore) { side.appendChild(el('p', 'sub', 'Euer Rang')); side.appendChild(el('h2', '', e.rank)); side.appendChild(el('h1', '', e.total)); side.appendChild(el('p', 'dim', 'Punkte' + (e.bonus ? ', davon ' + e.bonus + ' Zeitbonus' : ''))); } side.appendChild(people());
+        table.style.fontSize = (e.results.length > 16 ? 19 : e.results.length > 10 ? 22 : 28) + 'px'; e.results.slice(0, 24).forEach(function (r) { var tr = el('tr'); tr.appendChild(el('td', '', r.title)); tr.appendChild(el('td', 'dim', r.resolved ? 'aufgelöst' : r.hints ? r.hints + (r.hints > 1 ? ' Tipps' : ' Tipp') : 'ohne Tipp')); tr.appendChild(el('td', '', view.noScore ? '' : r.points)); table.appendChild(tr); });
         row.appendChild(side); row.appendChild(table); b.appendChild(row);
       });
       foot('Zurück: zum Menü');
     }
   };
+
+  function photo(b) { var i = el('img', 'photo'); i.src = base + '/photo.jpg?n=' + view.photo; b.appendChild(i); }
+
+  // ---- The team splits up: one panel per group ------------------------------
+  var panels = [];
+  function names(ids) {
+    var p = el('div', 'people');
+    view.players.forEach(function (x) { if (ids.indexOf(x.id) < 0) return; var s = el('span', x.here ? '' : 'away', x.name); s.style.background = x.color; p.appendChild(s); });
+    return p;
+  }
+  function split(step) {
+    if (step.stage !== 'run') {
+      part('a', step, function (b) {
+        b.className = 'story'; b.appendChild(el('h1', '', step.title)); b.appendChild(el('p', 'text', step.text));
+        if (step.stage === 'brief') { var r = el('div', 'panels'); step.tracks.forEach(function (t) { var d = el('div', 'panel'); d.appendChild(el('h2', '', t.place)); d.appendChild(names(t.members)); r.appendChild(d); }); b.appendChild(r); }
+        else if (view.notes.length) { var n = el('div', 'note row'); n.innerHTML = view.notes.slice(-step.tracks.length).join(''); b.appendChild(n); }
+      });
+      foot('OK oder „Weiter“ am Handy');
+      return;
+    }
+    part('a', step.tracks.length, function (b) { b.className = 'panels run'; panels = step.tracks.map(function () { var d = el('div', 'panel'); b.appendChild(d); return { box: d, drawn: '', run: null }; }); });
+    step.tracks.forEach(function (t, i) { panel(panels[i], t); });
+    foot('Zwei Aufgaben, ein Team: Redet miteinander!');
+  }
+  function panel(x, t) {
+    var s = t.step, mod = s && !s.solved && s.lock.type === 'custom' ? module(s.lock.module) : null;
+    var now = JSON.stringify([s ? [s.key, s.solved, s.hints, s.vote && [s.vote.yes.length, s.vote.needed], s.offer] : 0, t.members, view.players, !!mod]);
+    if (now !== x.drawn) {
+      x.drawn = now; if (x.run && x.run.stop) x.run.stop(); x.run = null;
+      var b = x.box; b.innerHTML = ''; b.className = 'panel' + (t.done ? ' done' : '');
+      b.appendChild(el('small', '', t.place + (s ? '  ·  ' + (t.at + 1) + ' von ' + t.of : '')));
+      if (!s) { b.appendChild(el('h2', '', 'Geschafft!')); b.appendChild(el('p', '', 'Alle helfen jetzt den anderen.')); return; }
+      b.appendChild(el('h2', '', s.title)); b.appendChild(el('p', '', s.solved ? (s.resolved ? s.solution : s.success) : s.text));
+      if (s.solved) { if (s.note) { var n = el('div', 'note'); n.innerHTML = s.note; b.appendChild(n); } b.appendChild(el('p', 'dim', 'Weiter am Handy')); }
+      else {
+        art(b, s.art, true);
+        if (mod) { var g = el('div', 'game'); b.appendChild(g); x.run = safely(g, mod, s.m, { el: el, sound: Sound.play, players: function () { return view.players; } }) || null; }
+        s.hints.forEach(function (h) { b.appendChild(el('p', 'tip', h)); });
+        if (s.vote) b.appendChild(el('p', 'dim', 'Abstimmung über einen Tipp: ' + s.vote.yes.length + ' von ' + s.vote.needed));
+        else if (s.offer) b.appendChild(el('p', 'dim', 'Am Handy könnt ihr einen Tipp holen.'));
+      }
+      b.appendChild(names(t.members));
+    }
+    if (x.run) refresh(x.run, s.m);
+  }
+
+  // ---- Mini games a game brings along (games/<id>/tv.js) -------------------
+  var running = null, loaded = {};
+  window.TVGame = {};
+  // A mistake in a game must not take the rest of the screen with it.
+  function safely(box, mod, m, api) {
+    try { return mod(box, m, api); } catch (e) { console.error(e); box.innerHTML = ''; box.appendChild(el('p', 'dim', STUCK)); return null; }
+  }
+  function refresh(run, m) { try { if (run.update) run.update(m); } catch (e) { console.error(e); } }
+  function module(name) {
+    var id = view.game.id;
+    if (!loaded[id]) { loaded[id] = 1; window.TVGame = {}; var s = el('script'); s.src = base + '/games/' + id + '/tv.js'; s.onload = function () { loaded[id] = 2; if (view) update(); }; s.onerror = function () { loaded[id] = 0; }; document.body.appendChild(s); }
+    return window.TVGame[name];
+  }
+  function custom(step) {
+    if (step.broken) { part('lock', 'broken', function (b) { b.appendChild(el('p', 'dim', STUCK)); }); return; }
+    var mod = module(step.lock.module);
+    if (!mod) return;
+    part('lock', step.key, function (b) { b.className = 'game'; running = safely(b, mod, step.m, { el: el, sound: Sound.play, players: function () { return view.players; } }) || null; });
+    if (running) refresh(running, step.m);
+  }
 
   var locks = {
     dials: function (step) { part('lock', step.lock.dials, function (b) { b.className = 'dials'; step.lock.dials.forEach(function (d) { var x = el('div'); x.appendChild(el('small', '', d.label)); x.appendChild(el('b', '', d.value)); b.appendChild(x); }); }); },
@@ -213,10 +290,51 @@
   function closeMenu() { menu = null; $('ask').className = 'off'; }
   function drawMenu() {
     var b = $('ask'); b.className = ''; b.innerHTML = ''; b.appendChild(el('h2', '', menu.title));
+    if (menu.field) b.appendChild(field());
     menu.options.forEach(function (o, i) { b.appendChild(el('div', 'opt' + (i === menu.sel ? ' sel' : ''), o[0])); });
+    if (menu.pause && view.url) { var r = el('div', 'rejoin'); r.appendChild(qrCode()); r.appendChild(el('p', 'dim', 'Handy weg oder leer? Scannen und auf den eigenen Namen tippen. Das geht auch mit einem anderen Handy.')); b.appendChild(r); }
+  }
+  // ---- Radio settings: one line for the address of a stream -----------------
+  function field() {
+    var box = el('div', 'field'), input = el('input');
+    input.type = 'url'; input.value = menu.value; input.placeholder = 'https://…'; input.spellcheck = false;
+    input.oninput = function () { menu.value = input.value; };
+    input.onfocus = function () { input.className = 'on'; }; input.onblur = function () { input.className = ''; };
+    box.appendChild(input); box.appendChild(el('p', menu.error ? 'bad' : 'dim', menu.error || (Radio.own() ? 'Hier steht euer eigener Sender.' : menu.value ? 'Das ist der Sender aus dem Webradio.' : 'Direkte Adresse eines Radio-Streams eintragen.')));
+    return box;
+  }
+  function radioMenu() {
+    var back = function () { if (view.paused) pauseMenu(); else closeMenu(); };
+    var save = function (url) {
+      fetch(base + '/api', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ tv: true, do: 'radio', url: url }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (j.error) { menu.error = j.error; drawMenu(); return; }
+          return Radio.reload().then(function () { back(); update(); banner(Radio.address() ? 'Radio gespeichert' : 'Kein Radio mehr eingetragen'); });
+        }).catch(function () { menu.error = 'Der Spieldienst antwortet nicht.'; drawMenu(); });
+    };
+    openMenu('Radio einstellen', [
+      ['Adresse ändern', function () { var i = $('ask').querySelector('input'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }],
+      ['Speichern und abspielen', function () { save(menu.value); }]]
+      .concat(Radio.own() ? [['Eigenen Sender löschen', function () { save(''); }]] : [], [['Abbrechen', back]]));
+    menu.field = true; menu.value = Radio.address(); drawMenu();
   }
   function pauseMenu() {
-    openMenu('Pause', [['Weiterspielen', function () { act({ do: 'pause' }); }], ['Zum Menü (Spiel abbrechen)', function () { closeMenu(); act({ do: 'menu' }); }], ['App beenden (Spielstand bleibt)', quit]], true);
+    openMenu('Pause', [['Weiterspielen', function () { act({ do: 'pause' }); }]].concat(stuck().length ? [['Notfall: Rätsel überspringen', emergency]] : [], [['Radio einstellen', radioMenu], ['Zum Menü (Spiel abbrechen)', reallyStop], ['App beenden (Spielstand bleibt)', quit]]), true);
+  }
+  // Puzzles that could be skipped now: one, or one per group.
+  function stuck() {
+    var s = view.step; if (!s) return [];
+    if (s.type === 'puzzle') return s.solved ? [] : [{ track: 0, title: s.title }];
+    return (s.stage === 'run' ? s.tracks : []).map(function (t, i) { return t.step && !t.step.solved ? { track: i, title: t.place + ': ' + t.step.title } : null; }).filter(Boolean);
+  }
+  function emergency() {
+    var list = stuck();
+    openMenu(list.length > 1 ? 'Welches Rätsel überspringen?' : 'Rätsel „' + list[0].title + '“ überspringen?', [['Nein, zurück zur Pause', pauseMenu]].concat(list.map(function (x) {
+      return [list.length > 1 ? x.title : 'Ja, Lösung zeigen und weiter' + (view.noScore ? '' : ' (0 Punkte)'), function () { closeMenu(); act({ do: 'skip', track: x.track }); }];
+    })));
+  }
+  function reallyStop() {
+    openMenu('Spiel wirklich abbrechen?', [['Nein, zurück zur Pause', pauseMenu], ['Ja, abbrechen', function () { closeMenu(); act({ do: 'menu' }); }]]);
   }
   function quit() { if (window.webOSSystem && window.webOSSystem.close) window.webOSSystem.close(); window.close(); }
 
@@ -224,11 +342,27 @@
     var k = e.keyCode;
     if (!view) { if (k === 461) quit(); return; }
     var back = k === 461 || k === 27, ok = k === 13;
-    if (back || ok || (k >= 37 && k <= 40)) e.preventDefault();
+    var typing = document.activeElement && document.activeElement.tagName === 'INPUT';
+    if (typing) {
+      // The TV's keyboard is open: only OK, back and up/down leave the line.
+      if (!ok && !back && k !== 38 && k !== 40) return;
+      e.preventDefault(); document.activeElement.blur();
+      if (menu && (ok || k === 40)) { menu.sel = 1; drawMenu(); }
+      return;
+    }
+    if (k === 405 && (view.phase === 'menu' || view.phase === 'lobby' || view.paused) && !(menu && menu.field)) { e.preventDefault(); radioMenu(); return; }
+    // Remote control: pause, play and red. "Back" is too easily hit by accident.
+    if (k === 404) { e.preventDefault(); if (!e.repeat) { var said = Radio.toggle(); if (said) banner(said); update(); } return; }
+    var pauseKey = k === 19, playKey = k === 415, red = k === 403;
+    if (back || ok || pauseKey || playKey || red || (k >= 37 && k <= 40)) e.preventDefault();
+    if (view.phase === 'play' && (pauseKey || playKey || red)) {
+      if (!e.repeat && (view.paused ? playKey || red : pauseKey || red)) { if (view.paused) closeMenu(); act({ do: 'pause' }); }
+      return;
+    }
     if (menu) {
       if (k === 38 || k === 40) { menu.sel = (menu.sel + (k === 40 ? 1 : menu.options.length - 1)) % menu.options.length; drawMenu(); }
       else if (ok) menu.options[menu.sel][1]();
-      else if (back) menu.options[0][1]();
+      else if (back) menu.options[menu.field ? menu.options.length - 1 : 0][1]();
       return;
     }
     if (view.phase === 'menu') {
@@ -241,8 +375,14 @@
     } else if (view.phase === 'lobby') {
       if (ok) act({ do: 'start' }); else if (back) act({ do: 'menu' });
     } else if (view.phase === 'play') {
-      if (ok) act({ do: 'next' }); else if (back) act({ do: 'pause' });
+      if (ok) act({ do: 'next' }); else if (back) banner('Pause machen: Pause-Taste oder rote Taste');
     } else if (back || ok) act({ do: 'menu' });
+  });
+
+  // Leaving for another app stops the clock; the pause menu waits for the return.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && view && view.phase === 'play' && !view.paused) act({ do: 'pause' });
+    else if (!document.hidden && source) connect();
   });
 
   message('Einen Moment …', '');

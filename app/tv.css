@@ -26,8 +26,8 @@ p { margin: 10px 0; white-space: pre-line; }
 .tile.sel { border-color: var(--accent); background: rgba(255, 255, 255, .16); transform: scale(1.05); }
 .tile h2 { font-size: 46px; }
 .tile p { font-size: 28px; }
-#qr { background: #fff; padding: 26px; border-radius: 24px; width: 480px; height: 480px; }
-#qr svg { width: 100%; height: 100%; display: block; }
+.qr { background: #fff; padding: 26px; border-radius: 24px; width: 480px; height: 480px; }
+.qr svg { width: 100%; height: 100%; display: block; }
 .people { display: flex; flex-wrap: wrap; justify-content: center; }
 .people span { margin: 8px; padding: 6px 28px; border-radius: 40px; color: #10131f; font-weight: 700; }
 .people span.away { opacity: .35; }
@@ -55,7 +55,39 @@ td:last-child { text-align: right; font-weight: 700; }
 #banner { position: absolute; left: 50%; bottom: 128px; transform: translateX(-50%); max-width: 1500px; padding: 18px 44px; border-radius: 50px; background: #f3f1ea; color: #15161f; font-weight: 700; z-index: 5; }
 #banner.bad { background: #c0392b; color: #fff; }
 #ask { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 9; background: rgba(5, 6, 14, .9); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-#ask .opt { width: 720px; padding: 20px; margin: 10px; border-radius: 18px; text-align: center; background: rgba(255, 255, 255, .1); border: 4px solid transparent; }
+#ask .opt { width: 720px; padding: 14px 20px; margin: 8px; border-radius: 18px; text-align: center; background: rgba(255, 255, 255, .1); border: 4px solid transparent; }
 #ask .opt.sel { border-color: var(--accent); }
 .shake { animation: shake .45s; }
 @keyframes shake { 20%, 60% { transform: translateX(-22px); } 40%, 80% { transform: translateX(22px); } }
+.game { margin-top: 12px; }
+.game canvas { position: static; display: block; margin: 0 auto; border-radius: 24px; max-width: 100%; }
+.photo { max-height: 330px; max-width: 700px; border: 14px solid #fff; border-bottom-width: 44px; transform: rotate(-3deg); box-shadow: 0 20px 60px rgba(0,0,0,.6); margin: 10px 0 18px; }
+.note svg { width: 210px; height: 210px; display: block; margin: 10px auto; }
+.end { text-align: center; }
+.end .text { margin: 0 auto; }
+.end td { padding: 3px 20px; }
+.end.pic h1 { margin: 0; }
+.end .photo { max-height: 190px; border-width: 10px; border-bottom-width: 30px; }
+.panels { display: flex; justify-content: center; align-items: stretch; margin-top: 30px; }
+.panel { width: 860px; margin: 0 16px; padding: 24px 26px; border-radius: 30px; background: rgba(0, 0, 0, .3); border: 3px solid rgba(255, 255, 255, .14); text-align: center; }
+.panels.run { margin-top: 0; }
+.panels.run .panel { min-height: 700px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+.panel.done { opacity: .55; }
+.panel small { color: var(--accent); font-size: 28px; font-weight: 700; }
+.panel h2 { margin: 6px 0; }
+.panel p { font-size: 30px; line-height: 1.35; margin: 6px 0; }
+.panel p.tip { font-size: 24px; border-left: 6px solid var(--accent); padding: 4px 16px; background: rgba(0, 0, 0, .35); text-align: left; }
+.panel svg { max-width: 100%; }
+.note.row { justify-content: center; }
+
+.rejoin { display: flex; align-items: center; justify-content: center; margin: 40px auto 0; text-align: left; }
+.rejoin .qr { width: 240px; height: 240px; padding: 18px; flex: none; }
+.rejoin p { margin: 0 0 0 30px; font-size: 30px; width: 620px; }
+.people em { font-style: normal; font-size: 26px; margin: 0 0 0 16px; align-self: center; }
+#radio { position: absolute; left: 30px; bottom: 12px; font-size: 20px; color: rgba(255, 255, 255, .45); max-width: 700px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#radio.off { display: none; }
+#ask .field { width: 1300px; margin-bottom: 24px; text-align: center; }
+#ask .field input { width: 100%; box-sizing: border-box; padding: 22px 28px; font: inherit; font-size: 32px; color: #fff; background: rgba(255, 255, 255, .1); border: 4px solid rgba(255, 255, 255, .25); border-radius: 18px; outline: none; }
+#ask .field input.on { border-color: var(--accent); }
+#ask .field p { font-size: 28px; margin: 14px 0 0; }
+#ask .field p.bad { color: #ff8787; }

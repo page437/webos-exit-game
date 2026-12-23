@@ -59,5 +59,5 @@ var Sound = (function () {
       l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(out); o.start(); l.start(); ambient.push(o, l);
     });
   }
-  return { play: function (n) { if (play[n] && on()) play[n](); }, atmosphere: atmosphere };
+  return { play: function (n) { if (play[n] && on()) { Radio.duck(); play[n](); } }, atmosphere: atmosphere };
 }());

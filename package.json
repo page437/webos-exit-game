@@ -1,5 +1,5 @@
 {
-  "name": "exit-game", "version": "0.1.0", "private": true, "license": "MIT",
+  "name": "exit-game", "version": "0.4.5", "private": true, "license": "MIT",
   "author": "created with claude.ai by page437",
   "description": "Exit-Games für LG-Fernseher mit webOS, Handys als Controller",
   "scripts": { "test": "node --test test/", "dev": "node tools/dev.js", "package": "sh tools/build.sh" }

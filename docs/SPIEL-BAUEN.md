@@ -2,6 +2,8 @@
 
 *Exit-Game – created with claude.ai by page437*
 
+> **Kurzfassung für einfache Spiele ohne eigenes Programm.** Eigene Mini-Spiele mit Neigen, Mikrofon, Wischen und so weiter, Aufteilen in Gruppen, eigene Regeln und Verzweigungen: [SPIELE-IDEEN.md](SPIELE-IDEEN.md). Gutes Rätselhandwerk mit Quellen: [EXIT-GAME-WISSEN.md](EXIT-GAME-WISSEN.md). Die Zahlen unten sind Vorgaben, die jedes Spiel mit `rules` ändern kann.
+
 Diese Anleitung ist für Menschen und für KIs. Wer sie befolgt, muss am Programm nichts ändern:
 **Ein Spiel ist nur ein Ordner mit einer Datei `game.json`** und, wenn gewünscht, Bildern und Musik.
 
@@ -39,8 +41,8 @@ Der Ordner heißt genauso wie die `id`. Erlaubt sind Kleinbuchstaben, Ziffern un
 |---|---|---|
 | `id` | ja | wie der Ordner |
 | `title`, `subtitle` | ja / nein | Name und Untertitel im Menü |
-| `minutes` | ja | Spielzeit für die Uhr. Sie läuft nur während der Rätsel |
-| `minPlayers`, `maxPlayers` | nein | Standard 1 und 8; mehr als 8 geht nicht. `maxPlayers` wird nur angezeigt und geprüft |
+| `minutes` | nein | Spielzeit für die Uhr, ohne Angabe kein Zeitlimit. Sie läuft nur während der Rätsel |
+| `minPlayers`, `maxPlayers` | nein | Standard 1 und 8, mehr mit `rules.maxPlayers`. `maxPlayers` wird nur angezeigt und geprüft |
 | `theme` | nein | `accent`, `bg1`, `bg2` als Farben wie `"#ffd166"`; dunkler Hintergrund, helle Schrift. `music`: Datei, läuft in Schleife |
 | `ranks` | nein | vier Ränge, vom schlechtesten zum besten |
 | `steps` | ja | die Schritte in ihrer Reihenfolge, siehe unten |
@@ -69,7 +71,7 @@ Der Ordner heißt genauso wie die `id`. Erlaubt sind Kleinbuchstaben, Ziffern un
 | `task` | nein | kurze Aufgabe, steht auf jedem Handy |
 | `cards` | nein | Liste geheimer Karten mit `title`, `text`, `art`; mindestens `text` oder `art` |
 | `lock` | ja | das Schloss, eine der fünf Arten unten. Optional mit `prompt`, dem Text über der Eingabe |
-| `hints` | ja | **genau 3** Tipps: kleiner Schubs, richtiger Weg, fast die Lösung |
+| `hints` | nein | beliebig viele Tipps, bewährt sind **3**: kleiner Schubs, richtiger Weg, fast die Lösung |
 | `solution` | ja | die vollständige Auflösung **mit Erklärung**, sie erscheint nur beim Auflösen |
 | `success` | nein | ein bis zwei Sätze, wie die Geschichte danach weitergeht |
 

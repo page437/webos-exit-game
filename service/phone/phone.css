@@ -57,3 +57,9 @@ input:focus { outline: 2px solid var(--accent); }
 #vote button { flex: 1; margin: 0 5px; }
 #toast { bottom: calc(14px + env(safe-area-inset-bottom)); background: #fff; color: #14161f; font-weight: 600; }
 #lost { top: 0; left: 0; right: 0; border-radius: 0; background: #8b2f2f; }
+details summary { font-weight: 700; padding: 4px 0; }
+.notes { display: flex; flex-wrap: wrap; justify-content: center; }
+.notes svg { width: 84px; height: 84px; margin: 5px; }
+.touch { touch-action: none; }
+.group { border: 1px solid var(--accent); border-radius: 20px; padding: 6px 14px; text-align: center; font-weight: 600; }
+.place { color: var(--accent); font-size: 30px; }

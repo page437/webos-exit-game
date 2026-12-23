@@ -7,9 +7,21 @@ grep -q "VERSION = '$version'" app/tv.js || { echo "Version in app/tv.js passt n
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 data="$work/data/usr/palm"; app="$data/applications/de.drs.exitgame"; svc="$data/services/de.drs.exitgame.service"
 mkdir -p "$app" "$svc/games" "$data/packages/de.drs.exitgame" "$work/control" dist
+# PUBLIC=1: for others. Only games that are in git (no secret ones) and no key; the TV
+# makes its own. Otherwise: own certificate per computer, never uploaded.
+public=${PUBLIC:-}
+if [ -z "$public" ] && [ ! -s service/tls/key.pem ]; then
+  mkdir -p service/tls
+  openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 3650 -subj "/CN=Exit-Game" -addext "subjectAltName=DNS:exit-game.local" -keyout service/tls/key.pem -out service/tls/cert.pem 2>/dev/null
+fi
 cp app/* "$app/"
 cp -r service/* "$svc/"
-for g in games/*/; do cp -r "$g" "$svc/games/"; done
+[ -z "$public" ] || rm -rf "$svc/tls"
+for g in games/*/; do
+  if [ -n "$public" ] && [ -z "$(git ls-files "$g")" ]; then continue; fi
+  cp -r "$g" "$svc/games/"
+done
+find "$svc/games" -name "*.py" -delete
 cat > "$data/packages/de.drs.exitgame/packageinfo.json" <<J
 { "id": "de.drs.exitgame", "version": "$version", "app": "de.drs.exitgame", "services": ["de.drs.exitgame.service"] }
 J
@@ -19,6 +31,6 @@ find "$work" -type d -exec chmod 755 {} +; find "$work" -type f -exec chmod 644 
 tar -C "$work/control" --owner=0 --group=0 -czf "$work/control.tar.gz" ./control
 tar -C "$work/data" --owner=0 --group=0 -czf "$work/data.tar.gz" ./usr
 printf '2.0\n' > "$work/debian-binary"
-out="dist/de.drs.exitgame_${version}_all.ipk"
+out="dist/${public:+public/}de.drs.exitgame_${version}_all.ipk"; mkdir -p "$(dirname "$out")"
 python3 tools/mkipk.py "$out" "$work/debian-binary" "$work/control.tar.gz" "$work/data.tar.gz"
 echo "$out"

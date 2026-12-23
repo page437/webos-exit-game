@@ -1,0 +1,252 @@
+{
+  "id": "schnelltest",
+  "title": "Schnelltest",
+  "subtitle": "Alle Handy-Funktionen kurz ausprobieren",
+  "minutes": 10,
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "theme": {
+    "accent": "#5eead4",
+    "bg1": "#1d2b53",
+    "bg2": "#070a18"
+  },
+  "steps": [
+    {
+      "type": "puzzle",
+      "title": "1. Ton und Vibration",
+      "tv": {
+        "text": "Drückt auf eurem Handy auf Abspielen."
+      },
+      "task": "",
+      "lock": {
+        "type": "custom",
+        "module": "ton"
+      },
+      "hints": [
+        "Steht auf dem Handy.",
+        "Sonst: Überspringen drücken.",
+        "Danach geht es weiter."
+      ],
+      "solution": "Überspringen drücken.",
+      "success": "Passt!",
+      "radio": false
+    },
+    {
+      "type": "puzzle",
+      "title": "2. Neigen",
+      "tv": {
+        "text": "Kippt eure Kugel nach rechts und dann zurück in die Mitte."
+      },
+      "task": "Handy flach halten.",
+      "lock": {
+        "type": "custom",
+        "module": "neigen"
+      },
+      "hints": [
+        "Steht auf dem Handy.",
+        "Sonst: Überspringen drücken.",
+        "Danach geht es weiter."
+      ],
+      "solution": "Überspringen drücken.",
+      "success": "Passt!"
+    },
+    {
+      "type": "puzzle",
+      "title": "3. Schütteln",
+      "tv": {
+        "text": "Schüttelt, bis der Balken voll ist."
+      },
+      "task": "",
+      "lock": {
+        "type": "custom",
+        "module": "schuetteln"
+      },
+      "hints": [
+        "Steht auf dem Handy.",
+        "Sonst: Überspringen drücken.",
+        "Danach geht es weiter."
+      ],
+      "solution": "Überspringen drücken.",
+      "success": "Passt!"
+    },
+    {
+      "type": "puzzle",
+      "title": "4. Pusten",
+      "tv": {
+        "text": "Pustet ins Handy, bis der Balken voll ist."
+      },
+      "task": "",
+      "lock": {
+        "type": "custom",
+        "module": "pusten"
+      },
+      "hints": [
+        "Steht auf dem Handy.",
+        "Sonst: Überspringen drücken.",
+        "Danach geht es weiter."
+      ],
+      "solution": "Überspringen drücken.",
+      "success": "Passt!",
+      "radio": false
+    },
+    {
+      "type": "puzzle",
+      "title": "5. Handys nebeneinander",
+      "tv": {
+        "text": "Legt die Handys nebeneinander. Ergibt sich ein Bild?"
+      },
+      "task": "",
+      "lock": {
+        "type": "custom",
+        "module": "bild"
+      },
+      "hints": [
+        "Steht auf dem Handy.",
+        "Sonst: Überspringen drücken.",
+        "Danach geht es weiter."
+      ],
+      "solution": "Überspringen drücken.",
+      "success": "Passt!"
+    },
+    {
+      "type": "puzzle",
+      "title": "6. Gemeinsam den richtigen Punkt drücken",
+      "tv": {
+        "text": "Sagt euch an, welchen Punkt der andere braucht. Dann alle gleichzeitig halten."
+      },
+      "task": "Du weißt nur, was der andere drücken muss.",
+      "lock": {
+        "type": "custom",
+        "module": "punkt"
+      },
+      "hints": [
+        "Steht auf dem Handy.",
+        "Sonst: Überspringen drücken.",
+        "Danach geht es weiter."
+      ],
+      "solution": "Überspringen drücken.",
+      "success": "Passt!"
+    },
+    {
+      "type": "split",
+      "title": "7. Ihr teilt euch auf",
+      "text": "Jeder löst woanders etwas. Am Ende braucht ihr beide Ergebnisse.",
+      "joined": "Ihr seid wieder zusammen. Zwei Ziffern, ein Tresor!",
+      "branches": [
+        {
+          "place": "Im Büro",
+          "card": {
+            "title": "Zettel für den Keller",
+            "text": "Sag drüben Bescheid: Die Pumpe braucht 15 Stöße."
+          },
+          "steps": [
+            {
+              "type": "puzzle",
+              "title": "Die Rechnung",
+              "tv": {
+                "text": "Das Ergebnis öffnet die Schublade."
+              },
+              "task": "",
+              "lock": {
+                "type": "code",
+                "answer": "7",
+                "digits": true,
+                "length": 2,
+                "prompt": "Ergebnis:"
+              },
+              "hints": [
+                "Zusammenzählen.",
+                "Mehr als sechs.",
+                "Weniger als acht."
+              ],
+              "solution": "Drei und vier ergeben sieben.",
+              "success": "Passt!",
+              "cards": [
+                {
+                  "title": "Zettel",
+                  "text": "3 + 4 = ?"
+                }
+              ],
+              "note": "<svg viewBox='0 0 100 100'><rect x='3' y='3' width='94' height='94' rx='12' fill='#10243d' stroke='#5eead4' stroke-width='4'/><text x='50' y='28' text-anchor='middle' font-family='sans-serif' font-size='17' fill='#fff'>links</text><text x='50' y='82' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='54' fill='#5eead4'>7</text></svg>",
+              "noteSteps": 1,
+              "help": "Einfach zusammenzählen."
+            }
+          ]
+        },
+        {
+          "place": "Im Keller",
+          "steps": [
+            {
+              "type": "puzzle",
+              "title": "Die Pumpe",
+              "tv": {
+                "text": "Pumpt das Wasser weg!"
+              },
+              "task": "Schnell tippen.",
+              "lock": {
+                "type": "custom",
+                "module": "tippen"
+              },
+              "hints": [
+                "Steht auf dem Handy.",
+                "Sonst: Überspringen drücken.",
+                "Danach geht es weiter."
+              ],
+              "solution": "Überspringen drücken.",
+              "success": "Passt!",
+              "note": "<svg viewBox='0 0 100 100'><rect x='3' y='3' width='94' height='94' rx='12' fill='#10243d' stroke='#ffd166' stroke-width='4'/><text x='50' y='28' text-anchor='middle' font-family='sans-serif' font-size='17' fill='#fff'>rechts</text><text x='50' y='82' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='54' fill='#ffd166'>2</text></svg>",
+              "noteSteps": 1,
+              "help": "Zusammen pumpt ihr schneller."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "puzzle",
+      "title": "8. Der Tresor",
+      "tv": {
+        "text": "Der Tresor braucht beide Ziffern, links und rechts."
+      },
+      "task": "Eure Ziffern stehen unten im Notizbuch.",
+      "lock": {
+        "type": "code",
+        "answer": "72",
+        "digits": true,
+        "length": 2,
+        "prompt": "Zwei Ziffern:"
+      },
+      "hints": [
+        "Schaut ins Notizbuch.",
+        "Erst links, dann rechts.",
+        "Vorne steht die Sieben."
+      ],
+      "solution": "Links sieben, rechts zwei.",
+      "success": "Passt!"
+    },
+    {
+      "type": "puzzle",
+      "title": "9. Foto",
+      "tv": {
+        "text": "Ein Handy macht ein Foto. Es erscheint hier."
+      },
+      "task": "",
+      "lock": {
+        "type": "custom",
+        "module": "photo"
+      },
+      "hints": [
+        "Steht auf dem Handy.",
+        "Sonst: Überspringen drücken.",
+        "Danach geht es weiter."
+      ],
+      "solution": "Überspringen drücken.",
+      "success": "Passt!"
+    }
+  ],
+  "finale": {
+    "title": "Test fertig",
+    "text": "Was nicht ging, bitte Claude sagen.",
+    "effect": "fireworks"
+  }
+}
