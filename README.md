@@ -10,7 +10,7 @@ Exit-Games auf dem Fernseher (webOS, Homebrew), gespielt mit den Handys: QR-Code
 - das Team kann sich aufteilen und kommt für das nächste Rätsel wieder zusammen
 - drei gestufte Tipps mit Punktabzug und Abstimmung, notfalls Auflösen
 - Pause, Spielstand, Wiedereinstieg, **Notfall-Knopf für festgefahrene Rätsel**, Auswertung
-- Radio im Hintergrund, mit oder ohne Webradio-App
+- auf Wunsch leise Radio im Hintergrund
 - **neue Spiele als Ordner nachladen**, ohne die App zu ändern: [einfache Spiele](docs/SPIEL-BAUEN.md), [alles, was geht](docs/SPIELE-IDEEN.md), [was ein gutes Exit-Game ausmacht](docs/EXIT-GAME-WISSEN.md)
 
 > **Vorsicht, Spoiler:** In `games/` stehen die Lösungen. Wer mitspielen will, schaut dort nicht hinein.
@@ -49,7 +49,7 @@ Exit-Games auf dem Fernseher (webOS, Homebrew), gespielt mit den Handys: QR-Code
 
 Das Spiel kann einen Radiosender leise mitlaufen lassen: bei Spieltönen noch leiser, bei Rätseln zum Hören oder Pusten gar nicht. **Grün** schaltet ihn an und aus. In der Pause machen **Links** und **Rechts** nur das Radio leiser oder lauter, die Spieltöne bleiben, wie sie sind. Die Lautstärketasten der Fernbedienung ändern wie immer alles zusammen. Ist kein Sender hinterlegt oder nicht erreichbar, startet und läuft das Spiel ganz normal ohne Radio.
 
-**Eigenen Stream eintragen, am einfachsten im Spiel:** im Startmenü die **gelbe Taste** drücken, oder in der Pause „Radio einstellen“ wählen. Dort steht eine Zeile für die Adresse. Kennt das Spiel schon einen Sender aus dem Webradio, ist sie vorausgefüllt. „Speichern und abspielen“ probiert den Sender sofort aus, „Eigenen Sender löschen“ kehrt zum Webradio zurück. Das Webradio braucht man dafür nicht.
+**Eigenen Stream eintragen, am einfachsten im Spiel:** im Startmenü die **gelbe Taste** drücken, oder in der Pause „Radio einstellen“ wählen. Dort steht eine Zeile für die Adresse. „Speichern und abspielen“ probiert den Sender sofort aus, „Eigenen Sender löschen“ entfernt ihn wieder.
 
 **Oder als Datei:** Lange Adressen tippen sich am Computer leichter. Lege dazu auf dem Fernseher diese Textdatei an:
 
@@ -73,9 +73,7 @@ printf 'Mein Lieblingssender\nhttps://example.com/live.mp3\n' > /media/internal/
 
 Oder die Datei am Computer schreiben und mit dem [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) in den Ordner `/media/internal` kopieren. Es muss die direkte Adresse des Streams sein (meist MP3 oder AAC, `http://` oder `https://`), nicht die Webseite des Senders und keine `.m3u`- oder `.pls`-Liste. Beim nächsten Start der App spielt das Spiel ihn von selbst. Zum Abschalten die Datei löschen.
 
-**Mit dem [Webradio](https://github.com/page437/webos-webradio)** (ab 1.5.0) ist nichts einzutragen: Das Exit-Game übernimmt den zuletzt gehörten Sender aus `/media/internal/webradio-sender.json`. Sender wechseln: Home, im Webradio umschalten, zurück ins Exit-Game und dort „Weiterspielen“. War das Radio angehalten oder beendet, bleibt es aus, bis man Grün drückt.
-
-Gibt es beides, gilt die eigene Datei `exitgame-radio.txt`.
+Ohne eigenen Sender übernimmt das Spiel den zuletzt gehörten aus der App Webradio, falls sie installiert ist.
 
 Dabei sind der **Schnelltest** für alle Handy-Funktionen und ein kurzes Probespiel: „Der verlegte Schlüssel“, fünf leichte Rätsel, eins für jede Schlossart.
 
