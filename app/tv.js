@@ -1,6 +1,6 @@
 'use strict';
 (function () {
-  var VERSION = '0.4.8', PORT = 8437;
+  var VERSION = '0.5.0', PORT = 8437;
   var $ = function (id) { return document.getElementById(id); };
   // Installed app: file://. During development the service serves this page itself.
   var base = location.protocol === 'file:' ? 'http://127.0.0.1:' + PORT : '';
@@ -36,7 +36,7 @@
       if (r.port) { PORT = r.port; base = 'http://127.0.0.1:' + PORT; connect(); radio(); }
       else message('Der Spieldienst startet nicht.', r.errorText || text);
     };
-    bridge.call('luna://de.drs.exitgame.service/start', JSON.stringify({ subscribe: true }));
+    bridge.call('luna://io.github.page437.exitgame.service/start', JSON.stringify({ subscribe: true }));
   }
   function radio() { Radio.start(base, function (text) { if (text) banner(text); if (view) update(); if (menu && !menu.field) drawMenu(); }); }
   function connect() {

@@ -1,1 +1,1 @@
-{ "id": "de.drs.exitgame.service", "description": "Exit-Game", "services": [{ "name": "de.drs.exitgame.service", "description": "Exit-Game" }] }
+{ "id": "io.github.page437.exitgame.service", "description": "Exit-Game", "services": [{ "name": "io.github.page437.exitgame.service", "description": "Exit-Game" }] }

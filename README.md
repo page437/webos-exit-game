@@ -112,7 +112,7 @@ Finden die Handys die Seite nicht: Sind sie im selben WLAN wie der Fernseher? Ga
 ```sh
 npm test            # Regeln und Server prüfen, alle Spiele durchspielen
 npm run dev         # im Browser am Computer ausprobieren
-npm run package     # dist/de.drs.exitgame_<version>_all.ipk bauen
+npm run package     # dist/io.github.page437.exitgame_<version>_all.ipk bauen
 PUBLIC=1 npm run package   # Paket zum Weitergeben: ohne Schlüssel und ohne Spiele, die nicht in Git sind
 ```
 

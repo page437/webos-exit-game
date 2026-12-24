@@ -7,7 +7,7 @@ const Service = require('webos-service');
 const { start } = require('./server');
 
 const PORT = 8437;
-const service = new Service('de.drs.exitgame.service');
+const service = new Service('io.github.page437.exitgame.service');
 let running = null;
 let users = 0;
 let quitTimer = null;

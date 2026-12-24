@@ -1,1 +1,1 @@
-{ "name": "de.drs.exitgame.service", "version": "0.1.0", "main": "service.js", "private": true, "license": "MIT" }
+{ "name": "io.github.page437.exitgame.service", "version": "0.1.0", "main": "service.js", "private": true, "license": "MIT" }
