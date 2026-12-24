@@ -1,6 +1,6 @@
 # Ein Spiel für den Exit-Game-Rahmen bauen
 
-*Exit-Game – created with claude.ai by page437*
+*Exit-Game – created by page437 with claude.ai*
 
 > **Kurzfassung für einfache Spiele ohne eigenes Programm.** Eigene Mini-Spiele mit Neigen, Mikrofon, Wischen und so weiter, Aufteilen in Gruppen, eigene Regeln und Verzweigungen: [SPIELE-IDEEN.md](SPIELE-IDEEN.md). Gutes Rätselhandwerk mit Quellen: [EXIT-GAME-WISSEN.md](EXIT-GAME-WISSEN.md). Die Zahlen unten sind Vorgaben, die jedes Spiel mit `rules` ändern kann.
 

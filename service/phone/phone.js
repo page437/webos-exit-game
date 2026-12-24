@@ -440,7 +440,7 @@
       if (!view.noScore) b.appendChild(el('h2', '', view.end.total + ' Punkte'));
       people(b);
       b.appendChild(el('p', 'dim', 'Danke fürs Mitspielen!'));
-      b.appendChild(el('p', 'dim', 'created with claude.ai by page437'));
+      b.appendChild(el('p', 'dim', 'created by page437 with claude.ai'));
     });
   }
 

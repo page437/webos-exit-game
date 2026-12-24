@@ -1,6 +1,6 @@
 # Was ein richtig gutes Exit-Game ausmacht
 
-*created with claude.ai by page437 · Recherche vom 23.12.2026*
+*created by page437 with claude.ai · Recherche vom 23.12.2026*
 
 Das ist das Handwerk. Die Technik und die Ideensammlung stehen in [SPIELE-IDEEN.md](SPIELE-IDEEN.md). **Vor jedem neuen Spiel beide Dateien lesen.**
 

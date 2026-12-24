@@ -1,6 +1,6 @@
 # Was ein Handy-Spiel am Fernseher alles kann
 
-*created with claude.ai by page437 · Stand 23.12.2026*
+*created by page437 with claude.ai · Stand 23.12.2026*
 
 Ideensammlung für neue Spiele: Der LG-Fernseher ist die Bühne, die Handys sind Controller, Geheimfach und Werkzeug.
 **Jedes Spiel wird von Grund auf neu erfunden**, mit eigener Geschichte, eigenem Aussehen und eigenen Mini-Spielen. Es gibt kein festes Schema und keine Liste von Schlossarten, an die man sich halten muss.
