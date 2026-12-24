@@ -5,7 +5,9 @@
 Das ist das Handwerk. Die Technik und die Ideensammlung stehen in [SPIELE-IDEEN.md](SPIELE-IDEEN.md). **Vor jedem neuen Spiel beide Dateien lesen.**
 
 > Diese Datei enthält keine Rätsel und keine Lösungen. Wer mitspielt, darf sie lesen.
-> „Unsere Regel“ heißt: daraus für Fernseher und Handys abgeleitet, nicht direkt aus der Quelle.
+> „Unsere Empfehlung“ heißt: daraus für Fernseher und Handys abgeleitet, nicht direkt aus der Quelle.
+>
+> **Alles hier ist Erfahrung und keine Vorschrift.** Es hilft beim Erfinden und beim Suchen von Schwächen. Wer einen guten Grund hat, macht es bewusst anders, denn die besten Spiele überraschen. Auch Zahlen, Zeiten und Pläne sind nur Anhaltspunkte.
 
 ## 1. Das Wichtigste in zehn Sätzen
 
@@ -33,7 +35,7 @@ Umfrage unter 175 Anbietern, 224 beschriebene Räume (2015) [N2]:
 | **Alles offen** | 13 % | Profis, schwer zu steuern |
 | Mischformen | Rest | gemeinsam starten, dann verzweigen, am Ende wieder zusammen |
 
-**Unsere Regel für Silvester:** Mischform.
+**Eine Möglichkeit für Silvester:** Mischform, zum Beispiel so:
 
 ```
 Start (alle) → Kapitel mit 2–3 Wegen gleichzeitig → Engstelle (alle) → … → Meta-Rätsel → Finale (alle)
@@ -43,7 +45,7 @@ Start (alle) → Kapitel mit 2–3 Wegen gleichzeitig → Engstelle (alle) → �
 - Wege so mischen, dass verschiedene Typen etwas finden: Wort, Bild, Logik, Geschick, Reden. Nicht jeder muss jedes Rätsel gelöst haben. [E1]
 - Zwei bis drei spürbare Etappen („eine neue Tür geht auf“) halten die Laune hoch. [A1]
 
-### Spannungsbogen (unsere Regel, 90 Minuten)
+### Spannungsbogen (ein Beispiel für 90 Minuten)
 
 | Abschnitt | Minuten | Aufgabe |
 | --- | --- | --- |
@@ -55,7 +57,7 @@ Start (alle) → Kapitel mit 2–3 Wegen gleichzeitig → Engstelle (alle) → �
 | Kapitel 4 | 70–85 | Tempo, Chaos, Meta-Rätsel |
 | Finale | 85–90 | Alle gleichzeitig, danach Bild, Musik, Rang |
 
-Profis raten zu 45 bis 60 Minuten am Stück, zwei Stunden ohne Pause gelten als zu lang. [A1] Deshalb ist die Pause Pflicht. Nach etwas Körperlichem etwas Ruhiges, nach etwas Schwerem etwas Leichtes.
+Profis raten zu 45 bis 60 Minuten am Stück, zwei Stunden ohne Pause gelten als zu lang. [A1] Deshalb tut eine Pause gut, wann immer sie passt. Nach etwas Körperlichem etwas Ruhiges, nach etwas Schwerem etwas Leichtes.
 
 ### So viele Rätsel
 
@@ -68,7 +70,7 @@ Profis raten zu 45 bis 60 Minuten am Stück, zwei Stunden ohne Pause gelten als 
 - **Aha:** Man weiß zuerst nicht, *wie* es geht. Dann verbindet jemand zwei Dinge. Daran erinnern sich alle.
 - **Machen:** Man weiß, wie es geht, und muss es tun: drehen, sortieren, steuern, reden.
 
-Nur Aha frustriert, nur Machen langweilt. Leicht mit „Machen“ anfangen, dazwischen ein bis zwei wirklich starke Aha-Momente. [C3] **Unsere Regel:** mindestens drei Aha-Momente auf 90 Minuten, nie zwei direkt nacheinander.
+Nur Aha frustriert, nur Machen langweilt. Leicht mit „Machen“ anfangen, dazwischen ein bis zwei wirklich starke Aha-Momente. [C3] **Unsere Empfehlung:** auf 90 Minuten mehrere Aha-Momente, mit Luft dazwischen.
 
 ### Die Schleife, die jede Gruppe durchläuft
 
@@ -77,6 +79,8 @@ Was ist zu öffnen? → Hinweise sammeln → Welches Rätsel zuerst? → **Idee*
 Schwierig sein darf nur die *Idee* und in Maßen das *Umsetzen*. Suchen, Zuordnen und Eingeben müssen leicht sein. [C2]
 
 ### Prüfliste für jedes einzelne Rätsel
+
+Fragen zum Drüberschauen, kein Formular. Ein „Nein“ ist in Ordnung, wenn es Absicht ist und Spaß macht.
 
 - [ ] **Warum** steht es in dieser Welt, und was erzählt es? [N1]
 - [ ] Alles Nötige ist im Spiel, kein Fachwissen, keine Rechenorgie. [S1]
@@ -89,12 +93,12 @@ Schwierig sein darf nur die *Idee* und in Maßen das *Umsetzen*. Suchen, Zuordne
 - [ ] Nichts kann kaputtgehen oder unlösbar werden. [C1]
 - [ ] Braucht man etwas erst später, sagt das Spiel es. [C1]
 - [ ] Raten lohnt sich nicht, eine falsche Eingabe wird aber nicht hart bestraft.
-- [ ] Mechanik kam in diesem Spiel noch nicht vor. [R1]
-- [ ] Mindestens zwei Personen haben gleichzeitig etwas zu tun.
+- [ ] Mechanik ist neu in diesem Spiel, nie zweimal hintereinander dasselbe Prinzip (Wunsch des Nutzers). [R1]
+- [ ] Mehrere haben etwas zu tun, oder das Zuschauen macht selbst Spaß.
 
 ### Meta-Rätsel
 
-Ergebnisse früherer Rätsel bekommen am Ende eine **zweite Bedeutung**. Stark ist es, wenn man Dinge die ganze Zeit gesehen hat, ohne sie zu verstehen. Schwach ist reines Einsammeln und Ablegen. [R1] Pro Kapitel ein kleines, am Schluss ein großes.
+Ergebnisse früherer Rätsel bekommen am Ende eine **zweite Bedeutung**. Stark ist es, wenn man Dinge die ganze Zeit gesehen hat, ohne sie zu verstehen. Schwach ist reines Einsammeln und Ablegen. [R1] Möglich sind kleine zwischendurch und ein großes am Schluss.
 
 ### Rätselarten zum Mischen
 
@@ -116,8 +120,8 @@ In echten Räumen am häufigsten: Suchen (78 %), Verständigung im Team (58 %), 
 - Gutes Reden braucht etwas, das schwer zu beschreiben ist: seltsame Zeichen, Farben, Bewegungen. Die Gruppe soll sich eine eigene Sprache erfinden dürfen. [D1]
 - Mehrere Runden mit neuer Verteilung: Zwischen den Runden bespricht man die Taktik, das macht besonders Spaß. [D1]
 - Wichtige Teile der Geschichte auf einzelne Handys geben, damit die Person sie den anderen **erzählen** muss. [E1]
-- Drei bis fünf Personen gelten als ideal, im Schnitt spielen 4,6. [E1, N2] Ab sechs unbedingt Wege teilen.
-- Rollen reihum wechseln, damit niemand das ganze Spiel nur vorliest (unsere Regel).
+- Drei bis fünf Personen gelten als ideal, im Schnitt spielen 4,6. [E1, N2] Ab sechs hilft es, Wege zu teilen.
+- Rollen reihum wechseln, damit niemand das ganze Spiel nur vorliest (unsere Empfehlung).
 
 ## 5. Fernseher und Handys
 
@@ -129,7 +133,7 @@ Aus der Arbeitsweise von Jackbox, dem Vorbild für „Handy als Controller“ [J
 - Auch ältere Handys müssen mitkommen.
 - Geheime Rollen und Botschaften gehen nur mit eigenen Bildschirmen. Das ist die Stärke dieser Bauweise.
 
-**Unsere Regeln:** Am Fernseher höchstens drei kurze Sätze. Klar machen, wohin man gerade schauen soll. Wichtiges nie nur kurz einblenden. Mindestens die Hälfte der Zeit sollen die Leute einander ansehen und nicht den Bildschirm.
+**Unsere Empfehlungen:** Am Fernseher eher kurze Texte. Klar machen, wohin man gerade schauen soll. Wichtiges lange genug stehen lassen. Schön ist es, wenn die Leute oft einander ansehen und nicht nur den Bildschirm.
 
 ## 6. Geschichte
 
@@ -138,18 +142,18 @@ Aus der Arbeitsweise von Jackbox, dem Vorbild für „Handy als Controller“ [J
 - In nur 39 % der untersuchten Räume erzählen die Rätsel die Geschichte mit. [N2] Genau da kann man sich abheben.
 - Eine Wendung, die vorher angedeutet war. Wenige Figuren mit klarer Stimme.
 - Nur etwa 30 % der Spiele handeln *nicht* vom Entkommen. [N2] Einbruch, Rettung, Ermittlung oder Zeitreise wirken frischer.
-- **Entscheidungen** nur, wenn alle die Lage verstehen, sie vorher angedeutet war und wirklich etwas ändert. Kein „egal, beides geht“. Kein Ende, das den Sieg verdirbt. Besser noch: Das Spiel zählt mit, wie die Gruppe sich verhält, und das Ende ergibt sich daraus. [R2]
+- **Entscheidungen** wirken am besten, wenn alle die Lage verstehen, sie vorher angedeutet war und wirklich etwas ändert. Kein „egal, beides geht“. Kein Ende, das den Sieg verdirbt. Besser noch: Das Spiel zählt mit, wie die Gruppe sich verhält, und das Ende ergibt sich daraus. [R2]
 
 ## 7. Tipps, Zeit und Punkte
 
 - Die meisten Fans wollen Tipps dann, **wenn sie danach fragen**, und mögen keine Strafen dafür. [C4, B1] Unsere Vorgabe zieht Punkte ab. Der Abzug bleibt klein, und niemand fliegt deswegen raus.
 - Drei Stufen: 1. „Schaut hier hin“, 2. „So hängt es zusammen“, 3. fast die Lösung. Danach auflösen.
-- **Unsere Regel:** Kommt fünf Minuten nichts voran, bietet das Spiel von selbst einen Tipp an, freundlich und in der Rolle einer Figur.
+- **Unsere Empfehlung:** Kommt länger nichts voran, bietet das Spiel von selbst einen Tipp an, freundlich und in der Rolle einer Figur.
 - Die Gruppe soll das Ende sehen. Läuft die Zeit ab, geht es weiter, nur der Bonus fällt weg. Als gute Erfolgsquote gelten 60 bis 70 %. [A1]
 
 ## 8. Das Finale
 
-- Nie ein Rechenrätsel zum Schluss. Es soll laut, hell und gemeinsam sein. [F1]
+- Ein Rechenrätsel wirkt zum Schluss meist schwach, laut, hell und gemeinsam wirkt stark. [F1]
 - Es fühlt sich nur groß an, wenn Gesammeltes wieder gebraucht wird. [F1]
 - Danach auskosten: Bild der Gruppe, Rang, lustige Statistik (wer hat am meisten gedrückt?), und eine kurze Auflösung aller Rätsel zum Durchblättern. Darüber reden Gruppen am liebsten. [A1, B1]
 
@@ -164,19 +168,19 @@ Die Exit-Reihe von Kosmos wird dagegen vor allem dafür gelobt, dass sie immer w
 - **Rückwärts planen:** Ein Spiel mit bis zu zwei Stunden nicht erst kurz vor 22 Uhr starten. Beispiel: 19:30 essen, 20:15 Einführung, 20:30 bis 22:30 spielen, danach Luft bis Mitternacht. [Z1]
 - Ein langes Spiel passt nur, wenn alle eine Weile zusammenbleiben wollen. Vorher fragen. [Z1]
 - Stimmung vorher klären: Nicht jeder mag es an dem Abend düster. [Z1]
-- **Unsere Regeln:** Mit Alkohol rechnen, also kurze Texte, kein langes Merken und nach der Pause eher Action. Jederzeit unterbrechen können. Ladekabel bereitlegen. Handys auf „Nicht stören“, sonst platzen Neujahrsgrüße ins Rätsel. Handy-Warnseite und Sensoren vor dem Essen einmal durchgehen.
+- **Unsere Empfehlungen:** Mit Alkohol rechnen, also kurze Texte, kein langes Merken und nach der Pause eher Action. Jederzeit unterbrechen können. Ladekabel bereitlegen. Handys auf „Nicht stören“, sonst platzen Neujahrsgrüße ins Rätsel. Handy-Warnseite und Sensoren vor dem Essen einmal durchgehen.
 
-## 11. Ablauf beim Bauen
+## 11. Ablauf beim Bauen (ein Vorschlag)
 
 1. Wunscherlebnis, Rolle, Ziel und Wendung in fünf Sätzen.
 2. **Finale zuerst** erfinden, dann rückwärts: Was braucht man dafür? Woher kommt es?
 3. Plan zeichnen: welche Rätsel gleichzeitig, wo Engstellen, wer hat was zu tun. Für 4, 5 und 6 Personen durchgehen.
 4. Tabelle: je Rätsel Mechanik, Bereich (Abschnitt 3), Aha oder Machen, Handy-Fähigkeit, Dauer. Wiederholungen streichen.
-5. Rätsel bauen und die Prüfliste abhaken.
+5. Rätsel bauen und mit der Prüfliste auf Schwächen schauen.
 6. Jede Lösung noch einmal **nur aus den gezeigten Hinweisen** herleiten, als wüsste man nichts.
 7. Automatisch durchspielen mit jeder Personenzahl, dann im Browser, dann am Fernseher.
 8. Eine fremde Person zwei bis drei Rätsel testen lassen, wenn möglich. Der Gastgeber spielt mit und darf nichts sehen.
-9. Kürzen. Das schwächste Rätsel fliegt raus.
+9. Kürzen. Lieber ein schwaches Rätsel weglassen.
 
 ## 12. Quellen
 

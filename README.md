@@ -34,6 +34,7 @@ Exit-Games auf dem Fernseher (webOS, Homebrew), gespielt mit den Handys: QR-Code
 | **Pause** oder **Rot** | Spiel anhalten, die Uhr steht. Dort gibt es den QR-Code zum Wiedereinsteigen, den Notfall-Knopf und das Beenden. |
 | **Play** (oder nochmal Rot) | weiterspielen |
 | **Grün** | Radio an oder aus |
+| **Links / Rechts** | in der Pause und bei „Radio einstellen“: nur das Radio leiser oder lauter. Der Fernseher merkt es sich. |
 | **Gelb** | im Menü, beim Anmelden und in der Pause: Radio einstellen |
 | Zurück | unterbricht im Spiel nichts, zeigt nur einen Hinweis |
 
@@ -46,7 +47,7 @@ Exit-Games auf dem Fernseher (webOS, Homebrew), gespielt mit den Handys: QR-Code
 
 ## Radio im Hintergrund (freiwillig)
 
-Das Spiel kann einen Radiosender leise mitlaufen lassen: bei Spieltönen noch leiser, bei Rätseln zum Hören oder Pusten gar nicht. **Grün** schaltet ihn an und aus. Ist kein Sender hinterlegt oder nicht erreichbar, startet und läuft das Spiel ganz normal ohne Radio.
+Das Spiel kann einen Radiosender leise mitlaufen lassen: bei Spieltönen noch leiser, bei Rätseln zum Hören oder Pusten gar nicht. **Grün** schaltet ihn an und aus. In der Pause machen **Links** und **Rechts** nur das Radio leiser oder lauter, die Spieltöne bleiben, wie sie sind. Die Lautstärketasten der Fernbedienung ändern wie immer alles zusammen. Ist kein Sender hinterlegt oder nicht erreichbar, startet und läuft das Spiel ganz normal ohne Radio.
 
 **Eigenen Stream eintragen, am einfachsten im Spiel:** im Startmenü die **gelbe Taste** drücken, oder in der Pause „Radio einstellen“ wählen. Dort steht eine Zeile für die Adresse. Kennt das Spiel schon einen Sender aus dem Webradio, ist sie vorausgefüllt. „Speichern und abspielen“ probiert den Sender sofort aus, „Eigenen Sender löschen“ kehrt zum Webradio zurück. Das Webradio braucht man dafür nicht.
 

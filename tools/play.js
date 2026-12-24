@@ -22,7 +22,7 @@ function solve(e) {
 }
 const leaks = (step, view) => {
   const text = JSON.stringify(view);
-  return [step.solution].concat(step.hints).concat(step.lock.answer && (step.lock.type === 'code' || step.lock.type === 'custom') ? [].concat(step.lock.answer).map((a) => '"' + a + '"') : []).filter((s) => text.includes(JSON.stringify(s).slice(1, -1)));
+  return [step.solution].concat(step.hints || []).concat(step.lock.answer && (step.lock.type === 'code' || step.lock.type === 'custom') ? [].concat(step.lock.answer).map((a) => '"' + a + '"') : []).filter((s) => text.includes(JSON.stringify(s).slice(1, -1)));
 };
 
 // Plays a split: every group solves its own puzzles, whoever is done helps.

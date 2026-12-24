@@ -813,7 +813,7 @@ function checkGame(game) {
   need(game.finale && game.finale.title && game.finale.text, 'finale fehlt');
   need(Array.isArray(game.steps) && game.steps.length, 'steps fehlt');
   const check = (step, at, split) => {
-    if (split) need(step.type === 'puzzle' && ['code', 'custom'].indexOf((step.lock || {}).type) >= 0, at + 'in einer Aufteilung gehen nur Rätsel mit code oder custom');
+    if (split) need(step.type === 'puzzle', at + 'in einer Aufteilung gehen nur Rätsel');
     if (step.type === 'split') {
       need(step.text && step.joined, at + 'text oder joined fehlt');
       need(Array.isArray(step.branches) && step.branches.length > 1, at + 'braucht mindestens 2 branches');

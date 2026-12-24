@@ -1,10 +1,10 @@
 'use strict';
 (function () {
-  var VERSION = '0.4.5', PORT = 8437;
+  var VERSION = '0.4.7', PORT = 8437;
   var $ = function (id) { return document.getElementById(id); };
   // Installed app: file://. During development the service serves this page itself.
   var base = location.protocol === 'file:' ? 'http://127.0.0.1:' + PORT : '';
-  var view = null, source = null, sel = 0, page = '', drawn = {}, lastFx = -1, leftAt = 0, beatTimer = 0, bannerTimer = 0, menu = null, bridge = null, lastSign = 0, warned = false;
+  var view = null, source = null, sel = 0, page = '', drawn = {}, lastFx = -1, leftAt = 0, bannerTimer = 0, menu = null, bridge = null, lastSign = 0, warned = false;
   $('credit').textContent = 'Version ' + VERSION + ' · created with claude.ai by page437';
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -38,7 +38,7 @@
     };
     bridge.call('luna://de.drs.exitgame.service/start', JSON.stringify({ subscribe: true }));
   }
-  function radio() { Radio.start(base, function (text) { if (text) banner(text); if (view) update(); }); }
+  function radio() { Radio.start(base, function (text) { if (text) banner(text); if (view) update(); if (menu && !menu.field) drawMenu(); }); }
   function connect() {
     if (source) source.close();
     lastSign = Date.now();
@@ -77,13 +77,13 @@
     var step = view.step;
     var now = view.phase + (step ? step.key + '-' + (step.page || 0) + (step.solved ? 'x' : '') + (step.stage || '') : '');
     if (now !== page) {
-      page = now; drawn = {}; $('banner').className = 'off'; if (running && running.stop) running.stop(); running = null; clearTimeout(beatTimer); panels.forEach(function (x) { if (x.run && x.run.stop) x.run.stop(); }); panels = [];
+      page = now; drawn = {}; $('banner').className = 'off'; if (running && running.stop) running.stop(); running = null; panels.forEach(function (x) { if (x.run && x.run.stop) x.run.stop(); }); panels = [];
       var fresh = $('main').cloneNode(false); fresh.className = ''; $('main').parentNode.replaceChild(fresh, $('main'));   // Restarts the fade-in.
     }
     $('head').className = view.phase === 'play' ? '' : 'off';
     if (view.phase === 'play') { $('left').textContent = (step.chapter || view.game.title) + '  ·  ' + view.progress.done + '/' + view.progress.of; $('points').textContent = view.noScore ? '' : view.score + ' Punkte'; }
     Sky.fireworks(view.phase === 'end' && view.end.effect === 'fireworks');
-    Radio.quiet(!!(step && step.quiet));
+    Radio.quiet(!!(step && step.quiet), view.paused);
     Sound.atmosphere(view.phase === 'menu' || Radio.heard() ? null : theme.music ? base + '/games/' + view.game.id + '/' + theme.music : '');
     effects(); clock();
     screens[view.phase](step);
@@ -212,9 +212,17 @@
     step.tracks.forEach(function (t, i) { panel(panels[i], t); });
     foot('Zwei Aufgaben, ein Team: Redet miteinander!');
   }
+  // The ready-made locks inside a panel.
+  function lights(b, states) { var d = el('div', 'lights'); states.forEach(function (on) { d.appendChild(el('i', on ? 'on' : '')); }); b.appendChild(d); }
+  var small = {
+    dials: function (b, s) { var d = el('div', 'dials'); s.lock.dials.forEach(function (x) { var c = el('div'); c.appendChild(el('small', '', x.label)); c.appendChild(el('b', '', x.value)); d.appendChild(c); }); b.appendChild(d); },
+    sequence: function (b, s) { var on = []; for (var i = 0; i < s.lock.of; i++) on.push(i < s.lock.done); lights(b, on); },
+    hold: function (b, s) { var c = el('div', 'charge'), d = el('div'); c.appendChild(d); b.appendChild(c); if (s.lock.charging) { d.style.transitionDuration = s.lock.ms + 'ms'; void d.offsetWidth; c.className = 'charge go'; } },
+    rhythm: function (b, s) { if (s.beat) { var d = el('div', 'beat'); b.appendChild(d); beat(s.beat, d); } lights(b, s.lock.passed.map(function () { return true; })); }
+  };
   function panel(x, t) {
     var s = t.step, mod = s && !s.solved && s.lock.type === 'custom' ? module(s.lock.module) : null;
-    var now = JSON.stringify([s ? [s.key, s.solved, s.hints, s.vote && [s.vote.yes.length, s.vote.needed], s.offer] : 0, t.members, view.players, !!mod]);
+    var now = JSON.stringify([s ? [s.key, s.solved, s.hints, s.vote && [s.vote.yes.length, s.vote.needed], s.offer, s.lock] : 0, t.members, view.players, !!mod]);
     if (now !== x.drawn) {
       x.drawn = now; if (x.run && x.run.stop) x.run.stop(); x.run = null;
       var b = x.box; b.innerHTML = ''; b.className = 'panel' + (t.done ? ' done' : '');
@@ -225,6 +233,7 @@
       else {
         art(b, s.art, true);
         if (mod) { var g = el('div', 'game'); b.appendChild(g); x.run = safely(g, mod, s.m, { el: el, sound: Sound.play, players: function () { return view.players; } }) || null; }
+        if (small[s.lock.type]) small[s.lock.type](b, s);
         s.hints.forEach(function (h) { b.appendChild(el('p', 'tip', h)); });
         if (s.vote) b.appendChild(el('p', 'dim', 'Abstimmung über einen Tipp: ' + s.vote.yes.length + ' von ' + s.vote.needed));
         else if (s.offer) b.appendChild(el('p', 'dim', 'Am Handy könnt ihr einen Tipp holen.'));
@@ -272,11 +281,12 @@
   function beat(gaps, dot) {
     var i = 0;
     var hit = function () {
+      if (!document.body.contains(dot)) return;
       if (!view.paused) { Sound.play('beat'); dot.className = 'beat on'; setTimeout(function () { dot.className = 'beat'; }, 130); }
-      beatTimer = setTimeout(hit, i < gaps.length ? gaps[i] * 600 : 2600);
+      setTimeout(hit, i < gaps.length ? gaps[i] * 600 : 2600);
       i = i < gaps.length ? i + 1 : 0;
     };
-    clearTimeout(beatTimer); beatTimer = setTimeout(hit, 900);
+    setTimeout(hit, 900);
   }
 
   function menuItems() {
@@ -286,12 +296,24 @@
   }
 
   // ---- Pause and quit -----------------------------------------------------
+  // Left and right change only the radio, wherever a menu is open.
+  function volume() {
+    var r = Radio.setting(), box = el('div', 'volume');
+    if (!r.known) return box;
+    if (!r.on) { box.textContent = 'Radio ist aus  ·  Grün: einschalten'; return box; }
+    box.appendChild(el('span', '', '◀  Radio leiser'));
+    for (var i = 1; i <= r.steps; i++) box.appendChild(el('i', i <= r.step ? 'on' : ''));
+    box.appendChild(el('span', '', 'lauter  ▶'));
+    return box;
+  }
+  function turn(k) { if (Radio.setting().on) Radio.volume(k === 39 ? 1 : -1); }
   function openMenu(title, options, pause) { menu = { title: title, options: options, sel: 0, pause: pause }; drawMenu(); }
   function closeMenu() { menu = null; $('ask').className = 'off'; }
   function drawMenu() {
     var b = $('ask'); b.className = ''; b.innerHTML = ''; b.appendChild(el('h2', '', menu.title));
     if (menu.field) b.appendChild(field());
     menu.options.forEach(function (o, i) { b.appendChild(el('div', 'opt' + (i === menu.sel ? ' sel' : ''), o[0])); });
+    b.appendChild(volume());
     if (menu.pause && view.url) { var r = el('div', 'rejoin'); r.appendChild(qrCode()); r.appendChild(el('p', 'dim', 'Handy weg oder leer? Scannen und auf den eigenen Namen tippen. Das geht auch mit einem anderen Handy.')); b.appendChild(r); }
   }
   // ---- Radio settings: one line for the address of a stream -----------------
@@ -352,7 +374,7 @@
     }
     if (k === 405 && (view.phase === 'menu' || view.phase === 'lobby' || view.paused) && !(menu && menu.field)) { e.preventDefault(); radioMenu(); return; }
     // Remote control: pause, play and red. "Back" is too easily hit by accident.
-    if (k === 404) { e.preventDefault(); if (!e.repeat) { var said = Radio.toggle(); if (said) banner(said); update(); } return; }
+    if (k === 404) { e.preventDefault(); if (!e.repeat) { var said = Radio.toggle(); if (said) banner(said); update(); if (menu) drawMenu(); } return; }
     var pauseKey = k === 19, playKey = k === 415, red = k === 403;
     if (back || ok || pauseKey || playKey || red || (k >= 37 && k <= 40)) e.preventDefault();
     if (view.phase === 'play' && (pauseKey || playKey || red)) {
@@ -361,6 +383,7 @@
     }
     if (menu) {
       if (k === 38 || k === 40) { menu.sel = (menu.sel + (k === 40 ? 1 : menu.options.length - 1)) % menu.options.length; drawMenu(); }
+      else if (k === 37 || k === 39) { turn(k); drawMenu(); }
       else if (ok) menu.options[menu.sel][1]();
       else if (back) menu.options[menu.field ? menu.options.length - 1 : 0][1]();
       return;

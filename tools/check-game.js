@@ -15,6 +15,7 @@ if (game && game.id !== path.basename(dir)) errors.push('Der Ordner muss genauso
 if (errors.length) fail(errors);
 
 const warnings = [];
+const most = game.maxPlayers || (game.rules || {}).maxPlayers || 8;
 const steps = game.steps;
 const art = (a, at) => {
   if (!a || a.indexOf('<svg') === 0) { if (a && /<script|\son\w+\s*=|https?:\/\/(?!www\.w3\.org)/i.test(a)) errors.push(at + 'Zeichnung enthält Skripte oder Internet-Adressen'); return; }
@@ -31,10 +32,10 @@ steps.concat([].concat.apply([], steps.filter((x) => x.type === 'split').map((x)
   if (step.lock.type === 'code' && step.lock.digits && [].concat(step.lock.answer).some((a) => /\D/.test(a))) errors.push(at + 'digits ist gesetzt, die Lösung hat aber Buchstaben');
   if (step.lock.type === 'dials' && step.lock.dials.every((d, i) => d.values[d.start || 0] === step.lock.answer[i])) errors.push(at + 'Die Räder stehen schon richtig');
   const parts = (step.cards || []).length + (step.lock.dials || step.lock.buttons || []).length;
-  if (parts < (game.maxPlayers || 8) && ['hold', 'rhythm', 'custom'].indexOf(step.lock.type) < 0) warnings.push(at + 'nur ' + parts + ' Teile für bis zu ' + (game.maxPlayers || 8) + ' Personen, manche Handys bleiben leer');
+  if (parts < most && ['hold', 'rhythm', 'custom'].indexOf(step.lock.type) < 0) warnings.push(at + 'nur ' + parts + ' Teile für bis zu ' + most + ' Personen, manche Handys bleiben leer');
   if (step.tv.text && step.tv.text.length > 260) warnings.push(at + 'langer Text am Fernseher (' + step.tv.text.length + ' Zeichen)');
 });
-if (!errors.length) for (let count = game.minPlayers || 1; count <= (game.maxPlayers || 8); count++) {
+if (!errors.length) for (let count = game.minPlayers || 1; count <= most; count++) {
   const clock = { t: 1e6 };
   const e = new Engine({ games: { [game.id]: game }, now: () => clock.t });
   e.wait = (ms) => { for (let left = ms; left > 0; left -= 250) { clock.t += 250; e.tick(); } };
@@ -57,4 +58,4 @@ if (!errors.length) for (let count = game.minPlayers || 1; count <= (game.maxPla
 }
 warnings.forEach((t) => console.log('Hinweis ' + t));
 if (errors.length) fail(errors);
-console.log('OK  „' + game.title + '“: ' + allPuzzles(game).length + ' Rätsel, mit ' + (game.minPlayers || 1) + ' bis ' + (game.maxPlayers || 8) + ' Personen durchgespielt');
+console.log('OK  „' + game.title + '“: ' + allPuzzles(game).length + ' Rätsel, mit ' + (game.minPlayers || 1) + ' bis ' + most + ' Personen durchgespielt');

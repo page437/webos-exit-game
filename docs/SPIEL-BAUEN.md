@@ -9,7 +9,7 @@ Diese Anleitung ist für Menschen und für KIs. Wer sie befolgt, muss am Program
 
 ## Auftrag zum Kopieren (für eine KI)
 
-> Baue ein Spiel für den Exit-Game-Rahmen. Halte dich genau an die Anleitung unten (`SPIEL-BAUEN.md`).
+> Baue ein Spiel für den Exit-Game-Rahmen. Das Dateiformat steht unten (`SPIEL-BAUEN.md`), beim Inhalt bist du frei.
 > Thema: … · Personen: 4 bis 6 · Dauer: etwa … Minuten · Schwierigkeit: leicht / mittel / knackig · Alter: …
 > Gib mir den vollständigen Ordner `games/<id>/` mit gültiger `game.json`.
 > Ich spiele selbst mit: Verrate mir im Gespräch keine Rätsel und keine Lösungen.
@@ -52,7 +52,7 @@ Der Ordner heißt genauso wie die `id`. Erlaubt sind Kleinbuchstaben, Ziffern un
 
 ```json
 { "type": "story", "title": "Der Anruf", "art": "telefon.svg",
-  "pages": ["Erste Seite, höchstens drei kurze Sätze.", "Zweite Seite."] }
+  "pages": ["Erste Seite, gern kurz.", "Zweite Seite."] }
 ```
 
 ### Schritt „break“: Pause, die Uhr steht
@@ -70,7 +70,7 @@ Der Ordner heißt genauso wie die `id`. Erlaubt sind Kleinbuchstaben, Ziffern un
 | `tv` | ja | was alle sehen: `text`, `art`, `"wide": true` für breite Bilder, `beat` (siehe Takt). Darf `{}` sein |
 | `task` | nein | kurze Aufgabe, steht auf jedem Handy |
 | `cards` | nein | Liste geheimer Karten mit `title`, `text`, `art`; mindestens `text` oder `art` |
-| `lock` | ja | das Schloss, eine der fünf Arten unten. Optional mit `prompt`, dem Text über der Eingabe |
+| `lock` | ja | das Schloss, eine der fünf Arten unten oder `custom` für völlig eigene Rätsel. Optional mit `prompt`, dem Text über der Eingabe |
 | `hints` | nein | beliebig viele Tipps, bewährt sind **3**: kleiner Schubs, richtiger Weg, fast die Lösung |
 | `solution` | ja | die vollständige Auflösung **mit Erklärung**, sie erscheint nur beim Auflösen |
 | `success` | nein | ein bis zwei Sätze, wie die Geschichte danach weitergeht |
@@ -104,13 +104,13 @@ Der Ordner heißt genauso wie die `id`. Erlaubt sind Kleinbuchstaben, Ziffern un
 "tv": { "text": "Hört genau hin!", "beat": [1, 1, 0.5, 0.5] },
 "lock": { "type": "rhythm", "answer": [1, 1, 0.5, 0.5] }
 ```
-Die Zahlen sind die Abstände zwischen den Schlägen, vier Abstände sind also fünf Schläge. Das Tempo ist egal, nur das Verhältnis zählt. Mit `beat` spielt der Fernseher den Takt vor. Ohne `beat` muss er sich aus den Karten ergeben. Nur 1 und 0.5 verwenden, höchstens 8 Schläge.
+Die Zahlen sind die Abstände zwischen den Schlägen, vier Abstände sind also fünf Schläge. Das Tempo ist egal, nur das Verhältnis zählt. Mit `beat` spielt der Fernseher den Takt vor. Ohne `beat` muss er sich aus den Karten ergeben. Gut nachzuklopfen sind 1 und 0.5 und bis etwa 8 Schläge.
 
 **5. Zusammen drücken: alle halten gleichzeitig**
 ```json
 "lock": { "type": "hold", "ms": 3000 }
 ```
-Das ist kein Rätsel, sondern ein Höhepunkt. Höchstens ein- oder zweimal verwenden.
+Für sich allein ist das eher ein Höhepunkt als ein Rätsel.
 
 ## Bilder
 
@@ -121,18 +121,20 @@ Das ist kein Rätsel, sondern ein Höhepunkt. Höchstens ein- oder zweimal verwe
 - Dateinamen dürfen nichts verraten. Nur eigene oder frei nutzbare Bilder und Musik verwenden.
 - Farben nie als einziges Merkmal: zusätzlich Form oder Wort, falls jemand Farben schlecht unterscheidet.
 
-## Regeln für gute Rätsel
+## Was sich für gute Rätsel bewährt hat
 
-1. **Eindeutig:** Es gibt genau eine Lösung, und sie lässt sich aus Fernseher und Karten herleiten. Jedes Rätsel nach dem Schreiben selbst noch einmal nur aus diesen Angaben lösen und alle anderen Lösungen ausschließen.
-2. **Reden müssen:** Die Hinweise auf Karten verteilen, sodass niemand allein weiterkommt. Bei 4 bis 6 Personen mindestens 6 Teile (Karten, Räder oder Knöpfe) je Rätsel, sonst haben manche nichts zu tun.
-3. **Kein Fachwissen:** Alles Nötige steht im Spiel, z. B. eine Tabelle für Morsezeichen. Kein Internet nötig.
-4. **Kein Ausprobieren:** Mindestens 3 Ziffern oder 4 Buchstaben. Nach einer falschen Antwort ist 4 Sekunden gesperrt.
-5. **Nichts außerhalb:** Nichts ausdrucken, nichts in der Wohnung verstecken. Zettel und Stift sind erlaubt.
-6. **Abwechslung:** Nie zweimal hintereinander dieselbe Schlossart mit demselben Trick. Leicht anfangen, gegen Ende steigern.
-7. **Ehrliche Tipps:** Tipp 3 muss auch eine müde Runde ins Ziel bringen.
-8. **Kurze Texte:** Am Fernseher höchstens etwa 250 Zeichen, auf Karten höchstens etwa 300.
+Anregungen, keine Vorschriften. Mehr dazu in [EXIT-GAME-WISSEN.md](EXIT-GAME-WISSEN.md).
 
-Faustregel: ein knackiges Rätsel dauert 6 bis 10 Minuten. Für 90 Minuten also etwa 10 bis 12 Rätsel in vier Kapiteln, dazwischen je eine Pause.
+- **Lösbar:** Die Lösung lässt sich aus dem herleiten, was das Spiel zeigt. Einmal selbst nur daraus lösen, auch mit Blick auf andere sinnvolle Antworten (`answer` darf eine Liste sein).
+- **Reden:** Verteilte Hinweise bringen alle ins Gespräch. Haben alle etwas in der Hand, langweilt sich niemand.
+- **Kein Vorwissen nötig:** Eine Tabelle für Morsezeichen zum Beispiel gehört ins Spiel.
+- **Raten lohnt sich nicht:** Längere Codes helfen. Nach einem Fehler ist kurz gesperrt (`rules.lockoutMs`).
+- **Immer etwas Neues** (Wunsch des Nutzers): nie zweimal hintereinander dasselbe Prinzip, am besten nichts doppelt. Zum Ende hin steigern.
+- **Ausdrucken** nur, wenn die Gastgeber vorher zugestimmt haben.
+- **Ehrliche Tipps:** Der letzte bringt auch eine müde Runde ins Ziel.
+- **Gut lesbar:** Am Fernseher sind bis etwa 250 Zeichen bequem, auf Karten bis etwa 300.
+
+Als grober Anhalt: Ein knackiges Rätsel dauert 6 bis 10 Minuten.
 
 ## Kleinstes vollständiges Spiel
 

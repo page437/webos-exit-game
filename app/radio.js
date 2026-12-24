@@ -2,8 +2,11 @@
 // Plays on with the station the web radio app played last. The TV stops the sound of
 // an app as soon as another one opens, so this app has to play the stream itself.
 var Radio = (function () {
-  var LOUD = 0.35, DUCKED = 0.1;
-  var audio = null, station = null, on = false, silent = false, level = 0, duckUntil = 0, tries = 0, retry = 0, from = null, told = function () {};
+  // Volume of the radio alone, 0 to 10, remembered on the TV. Sounds of the game keep theirs.
+  var STEPS = 10, step = 6;
+  try { var kept = parseInt(localStorage.getItem('radio-volume'), 10); if (kept >= 0 && kept <= STEPS) step = kept; } catch (e) { /* not remembered */ }
+  function loud() { return step * step / (STEPS * STEPS); }
+  var audio = null, station = null, on = false, silent = false, level = 0, duckUntil = 0, probeUntil = 0, tries = 0, retry = 0, from = null, told = function () {};
 
   function label() {
     var box = document.getElementById('radio');
@@ -36,7 +39,7 @@ var Radio = (function () {
   // One place decides how loud it is; the steps make it fade.
   setInterval(function () {
     if (!on || !audio) return;
-    var goal = silent ? 0 : Date.now() < duckUntil ? DUCKED : LOUD;
+    var goal = silent && Date.now() > probeUntil ? 0 : Date.now() < duckUntil ? loud() * 0.3 : loud();
     if (level === goal) return;
     level = goal < level ? Math.max(goal, level - 0.06) : Math.min(goal, level + 0.02);
     audio.volume = level;
@@ -80,7 +83,15 @@ var Radio = (function () {
     },
     address: function () { return station ? station.url : ''; },
     own: function () { return !!(station && station.own); },
-    quiet: function (yes) { silent = yes; },
+    // One step louder or softer. In a pause it can be heard for a moment even where the puzzle needs silence.
+    volume: function (by) {
+      step = Math.max(0, Math.min(STEPS, step + by));
+      try { localStorage.setItem('radio-volume', step); } catch (e) { /* not remembered */ }
+      probeUntil = Date.now() + 3000; duckUntil = 0;
+      if (on && audio) audio.volume = level = loud();
+    },
+    setting: function () { return { known: !!station, on: on, step: step, steps: STEPS }; },
+    quiet: function (yes, paused) { silent = yes; if (!paused) probeUntil = 0; },
     duck: function () { duckUntil = Date.now() + 1500; },
     // Whether the radio replaces the game's own atmosphere right now.
     heard: function () { return on && !silent; },

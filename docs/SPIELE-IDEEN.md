@@ -2,8 +2,10 @@
 
 *created with claude.ai by page437 · Stand 23.12.2026*
 
-Ideensammlung und Bauvorgabe für neue Spiele: Der LG-Fernseher ist die Bühne, die Handys sind Controller, Geheimfach und Werkzeug.
+Ideensammlung für neue Spiele: Der LG-Fernseher ist die Bühne, die Handys sind Controller, Geheimfach und Werkzeug.
 **Jedes Spiel wird von Grund auf neu erfunden**, mit eigener Geschichte, eigenem Aussehen und eigenen Mini-Spielen. Es gibt kein festes Schema und keine Liste von Schlossarten, an die man sich halten muss.
+
+> **So ist diese Datei gemeint (Wunsch des Nutzers): offen, nichts begrenzen.** Sie sagt, was möglich ist und was sich bewährt hat. Zahlen, Beispiele und Mischungen sind Anregungen, eigene Einfälle gehen immer vor. Passt der Rahmen nicht zur Idee, wird der Rahmen geändert. Fest ist nur der kurze Abschnitt „Was den Abend rettet“, die Wünsche direkt darunter und was der Nutzer für ein bestimmtes Spiel ausdrücklich bestellt.
 
 **Wie man daraus ein gutes Spiel macht** (Aufbau, Spannungsbogen, Prüfliste, Fehler, Quellen), steht in [EXIT-GAME-WISSEN.md](EXIT-GAME-WISSEN.md). Immer beide Dateien lesen.
 
@@ -17,11 +19,11 @@ Ideensammlung und Bauvorgabe für neue Spiele: Der LG-Fernseher ist die Bühne, 
 > Das soll unbedingt vorkommen: … · Das bitte nicht: …
 > Ich spiele selbst mit: keine Rätsel und keine Lösungen im Chat.
 
-Fehlt eine Angabe, wird sinnvoll ergänzt. Vorgabe für Silvester 2026: 4 bis 6 Erwachsene, ein Team, etwa 90 Minuten in vier Kapiteln, knackig, nichts ausdrucken und nichts verstecken.
+Fehlt eine Angabe, wird sinnvoll ergänzt. Bestellt für Silvester 2026: 4 bis 6 Erwachsene, ein Team, etwa 90 Minuten in vier Kapiteln, knackig, nichts ausdrucken und nichts verstecken.
 
 ## 2. Was auf dem Handy geht
 
-**Wichtig:** Browser geben manche Sensoren nur auf verschlüsselten Seiten (`https`) frei. Der Fernseher liefert die Seite im WLAN ohne Verschlüsselung aus (`http`). Geprüft am 23.12.2026 mit Chromium über eine WLAN-Adresse und in der MDN-Dokumentation. Auf echten Handys noch nicht getestet.
+**Wichtig:** Browser geben manche Sensoren nur auf verschlüsselten Seiten (`https`) frei. Der Fernseher liefert die Seite im WLAN ohne Verschlüsselung aus (`http`). Geprüft am 23.12.2026 mit Chromium über eine WLAN-Adresse und in der MDN-Dokumentation. Am 23.12.2026 mit zwei echten Handys am Fernseher durchgespielt.
 
 ### Geht immer (`http`, direkt vom Fernseher)
 
@@ -64,15 +66,17 @@ Der Fernseher stellt sich seinen Ausweis (Zertifikat) selbst aus und bietet nebe
 - Android: „Erweitert“, dann „Weiter zu …“
 - iPhone: „Details einblenden“, dann „diese Website besuchen“
 
-Die Handy-Seite erklärt das vorher. Wer nicht will, spielt „ohne Sensoren“ mit dem Finger mit. In Chromium geprüft (23.12.2026): Bewegung, Mikrofon, Kamera und wacher Bildschirm sind danach frei. **Auf echten iPhones und Androids noch testen.**
+Die Handy-Seite erklärt das vorher. Wer nicht will, spielt „ohne Sensoren“ mit dem Finger mit. In Chromium geprüft (23.12.2026): Bewegung, Mikrofon, Kamera und wacher Bildschirm sind danach frei.
 
-**Regel:** Kein Spiel darf an einem Sensor scheitern. Jede Sensor-Aufgabe hat eine Bedienung per Finger.
+Damit kein Spiel an einem Sensor scheitert, hilft ein anderer Weg: per Finger, durch ein anderes Handy oder durch Überspringen.
 
-Das Zertifikat entsteht beim ersten Bauen in `service/tls` und wird nie hochgeladen. Es steckt aber in der fertigen `.ipk`-Datei: diese deshalb nicht veröffentlichen, ohne es vorher zu entfernen.
+Für das eigene Paket entsteht das Zertifikat beim ersten Bauen in `service/tls`; es wird nie hochgeladen. Das öffentliche Paket (`PUBLIC=1`) enthält keins, dort macht sich jeder Fernseher sein eigenes.
 
 Nicht nötig geworden: Cloudflare-Tunnel (braucht Internet) und eine eigene Internet-Adresse (kostet, FritzBox blockt).
 
 ## 4. Baukasten: Spielideen
+
+Ein Vorrat zum Stöbern, Mischen, Umdrehen und Weglassen. Nichts davon muss vorkommen, und was hier fehlt, ist nicht verboten.
 
 **Geheimwissen: reden müssen**
 - Einer sieht die Bombe, die anderen haben die Anleitung.
@@ -93,7 +97,7 @@ Nicht nötig geworden: Cloudflare-Tunnel (braucht Internet) und eine eigene Inte
 - Handy an den Fernseher halten: Eine Schablone ergibt mit dem Bild dort die Lösung.
 
 **Geschick**
-- **Labyrinth und Wischen (Wunsch des Nutzers, an Silvester einbauen):** Kugel durch Neigen oder Figur durch Wischen durch ein Labyrinth führen. Am besten gemeinsam: Einer steuert, die anderen sehen Wände oder Fallen und sagen an; oder jeder steuert nur eine Richtung; oder die Kugel rollt von einem Handy aufs nächste. Kurz halten, bei Fehlern nur ein Stück zurück, immer auch ohne Neigen spielbar (Wischen oder Pfeile).
+- **Labyrinth und Wischen (gefällt dem Nutzer, gern an Silvester, in welcher Form auch immer):** Kugel durch Neigen oder Figur durch Wischen durch ein Labyrinth führen. Zum Beispiel gemeinsam: Einer steuert, die anderen sehen Wände oder Fallen und sagen an; oder jeder steuert nur eine Richtung; oder die Kugel rollt von einem Handy aufs nächste.
 - Ruhige Hand, Safe nach Gehör, Schloss mit Dietrich öffnen.
 - Laserstrahlen mit Spiegeln lenken, Rohre verbinden, Stromkreis schließen.
 - Rhythmus: Jeder spielt ein Instrument, zusammen ergibt es das Lied.
@@ -109,7 +113,7 @@ Nicht nötig geworden: Cloudflare-Tunnel (braucht Internet) und eine eigene Inte
 - Ein Handy wird „gehackt“ oder „eingefroren“, die anderen müssen es befreien.
 - Einer bekommt einen geheimen Auftrag oder ist kurz der Verräter.
 - Der Fernseher geht scheinbar aus oder zeigt eine Störung.
-- Etwas scheinbar Unwichtiges bekommt später eine Bedeutung (keine falschen Fährten, die nur Zeit kosten).
+- Etwas scheinbar Unwichtiges bekommt später eine Bedeutung.
 - Gruppenfoto taucht im Finale wieder auf.
 
 **Auflockerung**
@@ -117,17 +121,28 @@ Nicht nötig geworden: Cloudflare-Tunnel (braucht Internet) und eine eigene Inte
 - Entscheidungen, die den Verlauf ändern, und mehrere Enden.
 - Zu Silvester: Countdown, der ins Spiel eingebaut ist, Feuerwerk mit den Namen aller Mitspieler.
 
-## 5. Pflicht für jedes Spiel
+## 5. Was den Abend rettet, und was sich bewährt hat
 
-1. **Mischung:** mindestens acht verschiedene Mechaniken, davon mindestens zwei aus „Handys zusammenlegen“ oder „Gemeinsam steuern“, zwei Überraschungen und ein Meta-Rätsel. Nie zweimal hintereinander dasselbe Prinzip.
-2. **Niemand wartet:** Jede Person hat in jedem Rätsel etwas zu tun.
-3. **Eindeutig und fair:** genau eine Lösung, alles Nötige steht im Spiel, kein Fachwissen. Jede Lösung einmal nur aus den gezeigten Hinweisen nachrechnen.
-4. **Tipps:** drei Stufen und notfalls Auflösen. Vorgabe: −50, −100, −200 Punkte, Auflösen gibt 0. Läuft die Zeit ab, geht es trotzdem weiter.
-5. **Ausfälle:** Handy leer, Seite neu geladen, jemand geht: Das Spiel läuft weiter und verteilt die Teile neu. Spielstand sichern.
-6. **iPhone und Android gleich behandeln:** keine Aufgabe nur mit Vibration, Farbe oder Ton lösbar.
-7. **Aussehen:** eigener Stil, eigene Klänge und eine spürbare Stimmung je Spiel. Große Schrift am Fernseher, kurze Texte.
-8. **Keine Spoiler:** weder im Chat noch in Commit-Nachrichten oder Screenshots. Das Projekt ist öffentlich: Ein Spiel erst nach dem Spieleabend hochladen.
-9. **Testen:** automatisch mit jeder Personenzahl durchspielen, danach eine Probe am Fernseher mit mindestens einem iPhone und einem Android, ohne die Rätsel zu verraten.
+**Was den Abend rettet (fest):**
+
+1. **Das Spiel kommt immer zu Ende.** Jedes Rätsel ist lösbar und hat eine `solution` für den Notfall-Knopf.
+2. **Ausfälle stören nicht:** Handy leer, Seite neu geladen, jemand geht. Das meiste macht der Rahmen.
+3. **Niemand ist ausgeschlossen:** Was ein Handy nicht kann (iPhone: keine Vibration), geht auch anders.
+4. **Keine Spoiler** im Chat, in Commit-Nachrichten oder Screenshots. Neue Spiele erst nach dem Spieleabend und auf Ansage hochladen.
+5. **Getestet:** mit jeder vorgesehenen Personenzahl durchgespielt, danach am Fernseher ausprobiert.
+
+**Vom Nutzer gewünscht:**
+
+- **Immer etwas Neues:** nie zweimal hintereinander dasselbe Prinzip, und am besten kommt im ganzen Spiel nichts doppelt vor. Auch nicht verkleidet, also gleiche Aufgabe mit anderem Bild.
+- **Ausdrucken nur nach Rückfrage:** vor dem Bauen fragen, ob etwas gedruckt werden darf. Für Silvester 2026 ist die Antwort schon da: nein.
+
+**Was sich bewährt hat (Anregungen, jederzeit anders machbar):**
+
+- Viel Abwechslung, Überraschungen, etwas zum Zusammenlegen oder gemeinsam Steuern, etwas, das am Ende alles verbindet.
+- Jede Person hat meistens etwas zu tun. Auch ein kurzer Moment, in dem alle einem zuschauen, kann toll sein.
+- Alles Nötige steht im Spiel, sodass man hinterher sagt: Da hätten wir draufkommen können.
+- Tipps in Stufen. Für Silvester sind drei mit −50, −100, −200 bestellt, Auflösen gibt 0.
+- Eigener Stil, eigene Klänge, gut lesbar vom Sofa aus.
 
 ## 6. Was bleibt und was jedes Mal neu ist
 
@@ -146,16 +161,16 @@ Ein Spiel ist ein Ordner `games/<name>/`:
 
 Ein Rätsel bekommt `"lock": {"type": "custom", "module": "…"}`. Vorbild ohne Spoiler: `games/schnelltest`. Jedes Modul bringt mit `demo` einen Test mit, der es löst.
 
-**Aufteilen und wieder zusammenkommen** (`"type": "split"`): Das Team löst kurz an mehreren Orten gleichzeitig etwas, danach braucht ein gemeinsames Rätsel alle Ergebnisse. Es bleibt ein Spiel und eine Geschichte, nie komplett getrennte Spiele (Wunsch des Nutzers).
+**Aufteilen und wieder zusammenkommen** (`"type": "split"`): Das Team löst kurz an mehreren Orten gleichzeitig etwas, danach braucht ein gemeinsames Rätsel alle Ergebnisse. Der Nutzer mag, dass es dabei ein Spiel und eine Geschichte bleibt und keine komplett getrennten Spiele.
 
-- `text` (vorher), `joined` (wieder zusammen), `branches`: 2 oder 3 Gruppen mit `place`, `steps` (Rätsel mit `code` oder `custom`) und nach Wunsch `card`: ein Zettel, der für die **andere** Gruppe wichtig ist.
+- `text` (vorher), `joined` (wieder zusammen), `branches`: zwei oder mehr Gruppen mit `place`, `steps` (alle Rätselarten) und nach Wunsch `card`: ein Zettel, der für die **andere** Gruppe wichtig ist.
 - Die Gruppen werden jedes Mal neu gemischt. Wer fertig ist, wechselt als Verstärkung zur anderen Gruppe und sieht dort `help` des Rätsels.
 - `note` ist das Ergebnis fürs Notizbuch, `noteSteps: 1` lässt es nach dem gemeinsamen Rätsel verschwinden.
 - Wer allein spielt, kann hinübergehen. Vorlage ohne Spoiler: `games/schnelltest`.
 
 `games/schnelltest` prüft alle Handy-Funktionen in wenigen Minuten, `tools/browser-quick.js` spielt ihn im Browser durch.
 
-Prüfen: `node tools/check-game.js games/<name>` (alle Personenzahlen), `tools/browser-play.js` (echter Browser mit Fernseher und drei Handys), `tools/build.sh` (Paket bauen).
+Prüfen: `node tools/check-game.js games/<name>` (alle Personenzahlen), `tools/browser-quick.js` als Vorlage (echter Browser mit Fernseher und Handys), `tools/build.sh` (Paket bauen).
 
 Grenzen des Fernsehers: webOS 6, Browser etwa Chrome 79, Dienst mit Node 8, 1920 × 1080. Moderne Sprachfunktionen dort vermeiden, auf den Handys ist mehr erlaubt.
 
@@ -171,16 +186,16 @@ Grenzen des Fernsehers: webOS 6, Browser etwa Chrome 79, Dienst mit Node 8, 1920
 - Kurze WLAN-Aussetzer überbrückt das Handy, der rote Balken kommt erst nach 5 Sekunden.
 - Browser geschlossen: Seite im selben Handy wieder öffnen, der Platz ist noch da.
 - Akku leer oder anderes Handy: Pause-Taste oder Rot auf der Fernbedienung hält das Spiel an und zeigt den QR-Code, am Handy auf den eigenen Namen tippen. Platz, Farbe und Gruppe bleiben.
-- Ein stummes Handy gilt nach gut 16 Sekunden als weg, nach weiteren 45 Sekunden bekommen die anderen seine Teile. Eigene Rätsel (`logic.js`) müssen deshalb mit wechselnden Personen klarkommen.
+- Ein stummes Handy gilt nach gut 16 Sekunden als weg, nach weiteren 45 Sekunden bekommen die anderen seine Teile. Eigene Rätsel (`logic.js`) sollten deshalb mit wechselnden Personen klarkommen.
 
 ## Radio im Hintergrund (seit 0.4.0)
 
-- Das Webradio legt den letzten Sender in `/media/internal/webradio-sender.json` ab (Felder: README vom Webradio). Das Exit-Game spielt ihn selbst weiter, leise und bei Spieltönen noch leiser. Grün schaltet das Radio an und aus. Auch andere Apps können die Datei nutzen. Ein fester eigener Stream steht in `/media/internal/exitgame-radio.txt` und geht vor (siehe README). Eintragen kann man ihn auch im Spiel: gelbe Taste oder Pause, „Radio einstellen“. Fehlt beides, läuft das Spiel ohne Radio.
-- `"radio": false` an einem Schritt macht das Radio dort still, danach kommt es wieder. **Pflicht bei allen Rätseln mit Hören, Pusten oder Mikrofon**, sinnvoll bei spannender Geschichte, Finale und Countdown. Dort läuft dann die Musik oder Stimmung des Spiels. Rhythmus-Schlösser sind von selbst still.
-- Lobby, normale Rätsel und Pausen mit Radio lassen. Kein Rätsel darf vom Radio abhängen, es braucht Internet.
+- Das Webradio legt den letzten Sender in `/media/internal/webradio-sender.json` ab (Felder: README vom Webradio). Das Exit-Game spielt ihn selbst weiter, leise und bei Spieltönen noch leiser. Grün schaltet das Radio an und aus, Links/Rechts in der Pause ändert nur seine Lautstärke (seit 0.4.7, bleibt gespeichert). Auch andere Apps können die Datei nutzen. Ein fester eigener Stream steht in `/media/internal/exitgame-radio.txt` und geht vor (siehe README). Eintragen kann man ihn auch im Spiel: gelbe Taste oder Pause, „Radio einstellen“. Fehlt beides, läuft das Spiel ohne Radio.
+- `"radio": false` an einem Schritt macht das Radio dort still, danach kommt es wieder. Bei Ton oder Mikrofon am Handy passiert das von selbst. Von Hand lohnt es sich, wenn der Fernseher etwas Wichtiges abspielt oder die Stimmung es verlangt. Dort läuft dann die Musik oder Stimmung des Spiels. Rhythmus-Schlösser sind von selbst still.
+- Das Radio braucht Internet und kann fehlen. Ein Rätsel, das darauf aufbaut, braucht deshalb einen zweiten Weg.
 - Wer das Spiel verlässt, um den Sender zu wechseln, wählt beim Zurückkommen „Weiterspielen“ (webOS beendet die App beim Wechseln); der neue Sender gilt sofort, die Handys warten und sind von selbst wieder da. `ctx.m` muss deshalb reines JSON sein.
 
-## Notfall: das Spiel muss immer zu Ende gehen (seit 0.4.1, Pflicht)
+## Notfall: das Spiel muss immer zu Ende gehen (seit 0.4.1)
 
 - Pause-Taste, dann „Notfall: Rätsel überspringen“: zeigt `solution` und `note`, 0 Punkte, weiter. Bei aufgeteilten Gruppen einzeln wählbar. Deshalb braucht **jedes Rätsel eine verständliche `solution`**, und alles, was spätere Rätsel brauchen, muss in `note` stehen, nie nur im Zustand von `logic.js`.
 - Fehler in `logic.js`, `tv.js` oder `phone.js` eines Spiels werden abgefangen; Fernseher und Handys weisen dann auf den Notfall-Knopf hin.
@@ -209,4 +224,15 @@ Grenzen des Fernsehers: webOS 6, Browser etwa Chrome 79, Dienst mit Node 8, 1920
 
 **In `logic.js`:** `ctx.go('id')` führt je nach Entscheidung des Teams woanders weiter. `ctx.shared` ist ein Gedächtnis für das ganze Spiel, damit spätere Rätsel auf früheren aufbauen (nur JSON). Mit `lock.type: "custom"` zeichnet das Spiel Fernseher und Handys völlig frei.
 
-**Fest bleibt nur, was den Abend rettet:** `solution` an jedem Rätsel (für den Notfall-Knopf) und dass Lösungen nie auf die Handys geschickt werden.
+**Technisch fest bleibt nur:** `solution` an jedem Rätsel (für den Notfall-Knopf), und Lösungen gehen nicht vorab auf die Handys.
+
+## Gemeinsam das Richtige drücken: Anregungen, keine Vorgaben
+
+Das Vorsagen im Schnelltest („Sag Ben: Dreieck“) prüft nur die Technik. In echten Spielen darf daraus viel mehr werden. Beispiele, **ausdrücklich nur als Anstoß** (Wunsch des Nutzers: nichts begrenzen):
+
+- Die Antwort steckt irgendwo im Rätsel, in der Geschichte, in einem Bild oder in früheren Ergebnissen (`ctx.shared`).
+- Die Nachbarn finden heraus, was man selbst drücken muss.
+- Runden, die sich steigern oder ihre Regeln ändern.
+- Etwas ganz anderes: andere Gesten, Reihenfolgen, Rollen, Zeitpunkte, oder das gemeinsame Drücken kommt gar nicht vor.
+
+**Das gilt für alle Ideen in dieser Datei:** Sie sind ein Vorrat und keine Liste zum Abhaken. Eigene, bessere Einfälle gehen immer vor.

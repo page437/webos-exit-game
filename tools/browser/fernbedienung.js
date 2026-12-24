@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const R=require('path').join(__dirname,'../../');const {start}=require(R+'service/server');const out=process.argv[2];const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const s=await start({port:0,gameDirs:[R+'games'],tvDir:R+'app',saveFile:out+'/keys.json'}),e=s.engine;const b=await chromium.launch({executablePath:process.env.CHROME});const tv=await b.newPage({viewport:{width:1920,height:1080}});const err=[];tv.on('pageerror',x=>err.push(x.message));await tv.goto('http://127.0.0.1:'+s.port+'/tv/index.html');await tv.waitForSelector('.tile');
+e.tvAction({do:'choose',game:'schnelltest'});const t=e.join(e.s.key,'Anna').token;e.connect(t);e.tvAction({do:'start'});await wait(400);let bad=0;
+const key=async(k)=>{await tv.evaluate(k=>{const x=new Event('keydown',{cancelable:true});x.keyCode=k;document.dispatchEvent(x)},k);await wait(300)};
+const ist=async(was,p,ph,menu)=>{const m=await tv.$eval('#ask',x=>x.className==='off'?'':x.querySelector('h2').textContent);const ok=!!e.s.paused===p&&e.s.phase===ph&&m===menu;if(!ok)bad++;console.log(ok?'ok    ':'FALSCH',was,ok?'':JSON.stringify([e.s.paused,e.s.phase,m]))};
+await key(461);await ist('Zurück im Spiel: läuft weiter',false,'play','');await tv.screenshot({path:out+'/hinweis.png'});
+await key(415);await ist('Play im laufenden Spiel: nichts',false,'play','');
+await key(19);await ist('Pause-Taste: Pause',true,'play','Pause');await key(19);await ist('Pause nochmal: bleibt Pause',true,'play','Pause');
+await key(415);await ist('Play: weiter',false,'play','');await key(403);await ist('Rot: Pause',true,'play','Pause');await key(403);await ist('Rot: weiter',false,'play','');
+await key(19);await key(40);await key(40);await key(40);await key(13);await ist('Abbrechen fragt nach',true,'play','Spiel wirklich abbrechen?');await key(13);await ist('Nein: zurück zur Pause',true,'play','Pause');
+await key(40);await key(40);await key(40);await key(13);await key(415);await ist('Play in der Nachfrage: weiter',false,'play','');
+await key(19);await key(40);await key(40);await key(40);await key(13);await key(40);await key(13);await ist('Ja: Menü',false,'menu','');
+console.log('Falsch:',bad,'Browserfehler:',err);await b.close();process.exit(bad?1:0)})().catch(x=>{console.log(x);process.exit(1)});

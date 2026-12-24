@@ -91,3 +91,11 @@ td:last-child { text-align: right; font-weight: 700; }
 #ask .field input.on { border-color: var(--accent); }
 #ask .field p { font-size: 28px; margin: 14px 0 0; }
 #ask .field p.bad { color: #ff8787; }
+.panel .dials { flex-wrap: wrap; }
+.panel .dials div { min-width: 150px; margin: 8px; padding: 12px 18px; }
+.panel .charge { width: 600px; max-width: 100%; }
+.panel .beat { width: 140px; height: 140px; }
+#ask .volume { display: flex; align-items: center; justify-content: center; height: 40px; margin-top: 18px; font-size: 26px; color: rgba(255, 255, 255, .7); }
+#ask .volume i { width: 18px; height: 30px; margin: 0 4px; border-radius: 5px; background: rgba(255, 255, 255, .18); }
+#ask .volume i.on { background: var(--accent); }
+#ask .volume span { margin: 0 18px; }

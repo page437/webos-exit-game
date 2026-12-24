@@ -300,3 +300,27 @@ test('Radio wird still, sobald ein Handy Ton oder Mikrofon braucht', () => {
   for (let i = 0; i < 60; i++) { now += 250; e.tick(); }
   assert.ok(!e.tvView().step.quiet);
 });
+
+test('Aufteilen: jedes fertige Schloss geht auch in einer Gruppe', () => {
+  const pz = (title, lock) => ({ type: 'puzzle', title, tv: { text: 'x' }, solution: 'Lösung ' + title, lock });
+  const locks = [pz('Wort', { type: 'code', answer: 'HAUS' }), pz('Räder', { type: 'dials', answer: ['B', 'A'], dials: [{ label: '1', values: ['A', 'B'] }, { label: '2', values: ['B', 'A'] }] }),
+    pz('Folge', { type: 'sequence', answer: [1, 0], buttons: [{ label: 'a' }, { label: 'b' }] }), pz('Takt', { type: 'rhythm', answer: [1, 0.5] }), pz('Halten', { type: 'hold', ms: 1000 })];
+  const game = { id: 'gruppen', title: 'g', finale: { title: 'f', text: 'f' }, steps: [{ type: 'split', title: 's', text: 't', joined: 'j', branches: ['A', 'B', 'C', 'D'].map((place) => ({ place, steps: locks })) }] };
+  assert.deepStrictEqual(checkGame(game), []);
+  [1, 3, 4, 9].forEach((count) => {
+    let now = 1e6; const e = new Engine({ games: { gruppen: Object.assign({ rules: { maxPlayers: 12 } }, game) }, now: () => now });
+    e.wait = (ms) => { for (let left = ms; left > 0; left -= 250) { now += 250; e.tick(); } };
+    e.tvAction({ do: 'choose', game: 'gruppen' });
+    for (let i = 0; i < count; i++) e.connect(e.join(e.s.key, 'p' + i).token);
+    e.tvAction({ do: 'start' });
+    e.tvAction({ do: 'next' });
+    for (let guard = 0; e.s.split.stage === 'run' && guard < 400; guard++) {
+      e.active().forEach((i) => e.within(i, () => { if (e.here().length && !e.p.solved) solve(e); }));
+      e.tvView(); e.s.players.forEach((p) => e.phoneView(p.token));
+      e.tvAction({ do: 'next' }); e.wait(500);
+      if (count === 1 && e.active().length) e.phoneAction(e.s.players[0].token, { do: 'switch' });
+    }
+    assert.strictEqual(e.s.split.stage, 'joined', count + ' Personen');
+    assert.strictEqual(Object.keys(e.s.results).length, 20);
+  });
+});
