@@ -5,7 +5,7 @@
   // Installed app: file://. During development the service serves this page itself.
   var base = location.protocol === 'file:' ? 'http://127.0.0.1:' + PORT : '';
   var view = null, source = null, sel = 0, page = '', drawn = {}, lastFx = -1, leftAt = 0, bannerTimer = 0, menu = null, bridge = null, lastSign = 0, warned = false;
-  $('credit').textContent = 'Version ' + VERSION + ' · created by page437 with claude.ai';
+  $('credit').textContent = 'Version ' + VERSION + ' · created by page437 with assistance from Claude';
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function art(parent, a, wide) {
